@@ -1,0 +1,18 @@
+services:
+  docflow:
+    build:
+      context: .
+      target: base
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - runtime:/data
+      - model-cache:/models
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  runtime:
+  model-cache:

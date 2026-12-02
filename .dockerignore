@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!requirements-base.lock
+!requirements-embeddings.txt
+!requirements.txt
+!run.py
+!docflow/
+!docflow/**
+docflow/static/ui-copy/
+!examples/
+!examples/Регламент.docx
+!examples/Параметры.docx
+!examples/Руководство.docx
+!examples/схема_Руководство.json
+**/__pycache__/
+**/*.pyc

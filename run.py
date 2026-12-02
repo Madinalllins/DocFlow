@@ -1,11 +1,19 @@
 from pathlib import Path
 import argparse
+import logging
 import threading
 import webbrowser
 import uvicorn
 from docflow.server import app_factory
 
 def main():
+    logger = logging.getLogger('docflow')
+    logger.setLevel(logging.INFO)
+    if not logger.handlers:
+        handler = logging.StreamHandler()
+        handler.setFormatter(logging.Formatter('%(message)s'))
+        logger.addHandler(handler)
+    logger.propagate = False
     p = argparse.ArgumentParser(description='Документарий · сборка технической документации')
     p.add_argument('--host', default='127.0.0.1')
     p.add_argument('--port', type=int, default=8765)

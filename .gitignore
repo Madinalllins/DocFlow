@@ -28,7 +28,7 @@ node_modules/
 .codex/
 .agents/
 # Runtime documents, databases, logs and model weights
-data/
+/data/
 *.sqlite*
 *.db
 *.db-*
@@ -42,6 +42,13 @@ data/
 *.bin
 .cache/
 models/
+.model-cache/
+.browser-artifacts/
+.coverage
+coverage.xml
+coverage.json
+security-audit*.json
+playwright-report/
 evaluation*.json
 # Unreviewed documents are private by default. Only reviewed demo inputs ship.
 *.docx
@@ -59,6 +66,8 @@ evaluation*.json
 *.mkv
 *.avi
 !docs/demo/interface-demo.mp4
+*.webm
+!docs/demo/current/interface-current.webm
 # Local design notes and duplicate static assets
 docs/superpowers/
 docflow/static/ui-copy/

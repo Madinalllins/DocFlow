@@ -1,0 +1,11 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Local non-public environments, caches and runtime data"
+paths = ['''(^|/)(\.git|\.venv|\.audit-venv|\.model-cache|\.browser-artifacts|node_modules)/''', '''^data/''']
+
+[[rules]]
+id = "docflow-provider-key"
+description = "Additional provider key format seen in pre-Git source"
+regex = '''\bAQ\.[A-Za-z0-9_-]{35,}'''

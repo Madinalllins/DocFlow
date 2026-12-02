@@ -1,0 +1,2868 @@
+{
+  "version": 1,
+  "seed": 17,
+  "documents": [
+    {
+      "id": "backup_ru",
+      "family": "backup",
+      "text": "Резервное копирование архивов"
+    },
+    {
+      "id": "backup_en",
+      "family": "backup",
+      "text": "Archive backup policy"
+    },
+    {
+      "id": "restore_ru",
+      "family": "restore",
+      "text": "Восстановление архива из копии"
+    },
+    {
+      "id": "restore_en",
+      "family": "restore",
+      "text": "Restoring archived data"
+    },
+    {
+      "id": "retention_ru",
+      "family": "retention",
+      "text": "Сроки хранения журналов"
+    },
+    {
+      "id": "retention_en",
+      "family": "retention",
+      "text": "Log retention periods"
+    },
+    {
+      "id": "encryption_ru",
+      "family": "encryption",
+      "text": "Шифрование данных на диске"
+    },
+    {
+      "id": "encryption_en",
+      "family": "encryption",
+      "text": "Encryption of data at rest"
+    },
+    {
+      "id": "rotation_ru",
+      "family": "rotation",
+      "text": "Ротация ключей шифрования"
+    },
+    {
+      "id": "rotation_en",
+      "family": "rotation",
+      "text": "Encryption key rotation"
+    },
+    {
+      "id": "authentication_ru",
+      "family": "authentication",
+      "text": "Проверка подлинности пользователя"
+    },
+    {
+      "id": "authentication_en",
+      "family": "authentication",
+      "text": "User authentication"
+    },
+    {
+      "id": "authorization_ru",
+      "family": "authorization",
+      "text": "Разграничение прав доступа"
+    },
+    {
+      "id": "authorization_en",
+      "family": "authorization",
+      "text": "Access authorization"
+    },
+    {
+      "id": "revocation_ru",
+      "family": "revocation",
+      "text": "Отзыв прав при увольнении"
+    },
+    {
+      "id": "revocation_en",
+      "family": "revocation",
+      "text": "Access revocation on departure"
+    },
+    {
+      "id": "sessions_ru",
+      "family": "sessions",
+      "text": "Завершение неактивных сеансов"
+    },
+    {
+      "id": "sessions_en",
+      "family": "sessions",
+      "text": "Idle session expiry"
+    },
+    {
+      "id": "password_ru",
+      "family": "password",
+      "text": "Политика паролей"
+    },
+    {
+      "id": "password_en",
+      "family": "password",
+      "text": "Password requirements"
+    },
+    {
+      "id": "firewall_ru",
+      "family": "firewall",
+      "text": "Фильтрация трафика межсетевым экраном"
+    },
+    {
+      "id": "firewall_en",
+      "family": "firewall",
+      "text": "Firewall traffic filtering"
+    },
+    {
+      "id": "dns_ru",
+      "family": "dns",
+      "text": "Разрешение доменных имён"
+    },
+    {
+      "id": "dns_en",
+      "family": "dns",
+      "text": "Domain name resolution"
+    },
+    {
+      "id": "routing_ru",
+      "family": "routing",
+      "text": "Маршрутизация сетевых пакетов"
+    },
+    {
+      "id": "routing_en",
+      "family": "routing",
+      "text": "Network packet routing"
+    },
+    {
+      "id": "vpn_ru",
+      "family": "vpn",
+      "text": "Защищённый удалённый туннель"
+    },
+    {
+      "id": "vpn_en",
+      "family": "vpn",
+      "text": "VPN remote access tunnel"
+    },
+    {
+      "id": "tls_ru",
+      "family": "tls",
+      "text": "Проверка сертификата сервера"
+    },
+    {
+      "id": "tls_en",
+      "family": "tls",
+      "text": "Server TLS certificate validation"
+    },
+    {
+      "id": "loadbalance_ru",
+      "family": "loadbalance",
+      "text": "Распределение входящих запросов"
+    },
+    {
+      "id": "loadbalance_en",
+      "family": "loadbalance",
+      "text": "Incoming request load balancing"
+    },
+    {
+      "id": "ratelimit_ru",
+      "family": "ratelimit",
+      "text": "Ограничение частоты запросов"
+    },
+    {
+      "id": "ratelimit_en",
+      "family": "ratelimit",
+      "text": "Request rate limiting"
+    },
+    {
+      "id": "retry_ru",
+      "family": "retry",
+      "text": "Повтор сетевого запроса при сбое"
+    },
+    {
+      "id": "retry_en",
+      "family": "retry",
+      "text": "Retrying failed network requests"
+    },
+    {
+      "id": "idempotency_ru",
+      "family": "idempotency",
+      "text": "Идемпотентность повторных операций"
+    },
+    {
+      "id": "idempotency_en",
+      "family": "idempotency",
+      "text": "Idempotent operation handling"
+    },
+    {
+      "id": "queue_ru",
+      "family": "queue",
+      "text": "Очередь фоновых заданий"
+    },
+    {
+      "id": "queue_en",
+      "family": "queue",
+      "text": "Background job queue"
+    },
+    {
+      "id": "cache_ru",
+      "family": "cache",
+      "text": "Кеширование ответов сервиса"
+    },
+    {
+      "id": "cache_en",
+      "family": "cache",
+      "text": "Service response caching"
+    },
+    {
+      "id": "replication_ru",
+      "family": "replication",
+      "text": "Репликация базы данных"
+    },
+    {
+      "id": "replication_en",
+      "family": "replication",
+      "text": "Database replication"
+    },
+    {
+      "id": "transaction_ru",
+      "family": "transaction",
+      "text": "Атомарные транзакции базы данных"
+    },
+    {
+      "id": "transaction_en",
+      "family": "transaction",
+      "text": "Atomic database transactions"
+    },
+    {
+      "id": "index_ru",
+      "family": "index",
+      "text": "Индексы для ускорения SQL-поиска"
+    },
+    {
+      "id": "index_en",
+      "family": "index",
+      "text": "SQL query indexing"
+    },
+    {
+      "id": "storage_ru",
+      "family": "storage",
+      "text": "Контроль свободного места на диске"
+    },
+    {
+      "id": "storage_en",
+      "family": "storage",
+      "text": "Disk space monitoring"
+    },
+    {
+      "id": "calibration_ru",
+      "family": "calibration",
+      "text": "Калибровка датчика температуры"
+    },
+    {
+      "id": "calibration_en",
+      "family": "calibration",
+      "text": "Temperature sensor calibration"
+    },
+    {
+      "id": "pressure_ru",
+      "family": "pressure",
+      "text": "Поверка манометра"
+    },
+    {
+      "id": "pressure_en",
+      "family": "pressure",
+      "text": "Pressure gauge verification"
+    },
+    {
+      "id": "vibration_ru",
+      "family": "vibration",
+      "text": "Диагностика вибрации подшипника"
+    },
+    {
+      "id": "vibration_en",
+      "family": "vibration",
+      "text": "Bearing vibration diagnostics"
+    },
+    {
+      "id": "lubrication_ru",
+      "family": "lubrication",
+      "text": "Смазка подвижных механизмов"
+    },
+    {
+      "id": "lubrication_en",
+      "family": "lubrication",
+      "text": "Lubricating moving mechanisms"
+    },
+    {
+      "id": "lockout_ru",
+      "family": "lockout",
+      "text": "Блокировка питания перед ремонтом"
+    },
+    {
+      "id": "lockout_en",
+      "family": "lockout",
+      "text": "Energy isolation before maintenance"
+    },
+    {
+      "id": "ppe_ru",
+      "family": "ppe",
+      "text": "Средства индивидуальной защиты оператора"
+    },
+    {
+      "id": "ppe_en",
+      "family": "ppe",
+      "text": "Operator personal protective equipment"
+    },
+    {
+      "id": "fire_ru",
+      "family": "fire",
+      "text": "Порядок действий при пожаре"
+    },
+    {
+      "id": "fire_en",
+      "family": "fire",
+      "text": "Fire emergency procedure"
+    },
+    {
+      "id": "evacuation_ru",
+      "family": "evacuation",
+      "text": "Эвакуация персонала из здания"
+    },
+    {
+      "id": "evacuation_en",
+      "family": "evacuation",
+      "text": "Building evacuation procedure"
+    },
+    {
+      "id": "firstaid_ru",
+      "family": "firstaid",
+      "text": "Первая помощь пострадавшему"
+    },
+    {
+      "id": "firstaid_en",
+      "family": "firstaid",
+      "text": "First aid for an injured person"
+    },
+    {
+      "id": "waste_ru",
+      "family": "waste",
+      "text": "Утилизация электронных компонентов"
+    },
+    {
+      "id": "waste_en",
+      "family": "waste",
+      "text": "Electronic component disposal"
+    },
+    {
+      "id": "acceptance_ru",
+      "family": "acceptance",
+      "text": "Приёмочные испытания оборудования"
+    },
+    {
+      "id": "acceptance_en",
+      "family": "acceptance",
+      "text": "Equipment acceptance testing"
+    },
+    {
+      "id": "inventory_ru",
+      "family": "inventory",
+      "text": "Инвентаризация оборудования"
+    },
+    {
+      "id": "inventory_en",
+      "family": "inventory",
+      "text": "Equipment inventory reconciliation"
+    },
+    {
+      "id": "procurement_ru",
+      "family": "procurement",
+      "text": "Закупка запасных частей"
+    },
+    {
+      "id": "procurement_en",
+      "family": "procurement",
+      "text": "Spare parts procurement"
+    },
+    {
+      "id": "warranty_ru",
+      "family": "warranty",
+      "text": "Гарантийное обращение поставщику"
+    },
+    {
+      "id": "warranty_en",
+      "family": "warranty",
+      "text": "Supplier warranty claim"
+    },
+    {
+      "id": "version_ru",
+      "family": "version",
+      "text": "Версионирование технических документов"
+    },
+    {
+      "id": "version_en",
+      "family": "version",
+      "text": "Technical document version control"
+    },
+    {
+      "id": "approval_ru",
+      "family": "approval",
+      "text": "Согласование изменений документа"
+    },
+    {
+      "id": "approval_en",
+      "family": "approval",
+      "text": "Document change approval"
+    },
+    {
+      "id": "trace_ru",
+      "family": "trace",
+      "text": "Прослеживаемость требований"
+    },
+    {
+      "id": "trace_en",
+      "family": "trace",
+      "text": "Requirements traceability"
+    },
+    {
+      "id": "unit_ru",
+      "family": "unit",
+      "text": "Модульное тестирование программы"
+    },
+    {
+      "id": "unit_en",
+      "family": "unit",
+      "text": "Software unit testing"
+    },
+    {
+      "id": "integration_ru",
+      "family": "integration",
+      "text": "Интеграционное тестирование компонентов"
+    },
+    {
+      "id": "integration_en",
+      "family": "integration",
+      "text": "Component integration testing"
+    },
+    {
+      "id": "regression_ru",
+      "family": "regression",
+      "text": "Регрессионная проверка после обновления"
+    },
+    {
+      "id": "regression_en",
+      "family": "regression",
+      "text": "Regression testing after changes"
+    },
+    {
+      "id": "release_ru",
+      "family": "release",
+      "text": "Выпуск новой версии приложения"
+    },
+    {
+      "id": "release_en",
+      "family": "release",
+      "text": "Application release procedure"
+    },
+    {
+      "id": "rollback_ru",
+      "family": "rollback",
+      "text": "Откат неудачного обновления"
+    },
+    {
+      "id": "rollback_en",
+      "family": "rollback",
+      "text": "Rolling back a failed deployment"
+    },
+    {
+      "id": "incident_ru",
+      "family": "incident",
+      "text": "Регистрация и разбор инцидентов"
+    },
+    {
+      "id": "incident_en",
+      "family": "incident",
+      "text": "Incident reporting and analysis"
+    },
+    {
+      "id": "sla_ru",
+      "family": "sla",
+      "text": "Контроль времени восстановления сервиса"
+    },
+    {
+      "id": "sla_en",
+      "family": "sla",
+      "text": "Service restoration time objectives"
+    },
+    {
+      "id": "training_ru",
+      "family": "training",
+      "text": "Обучение оператора работе с системой"
+    },
+    {
+      "id": "training_en",
+      "family": "training",
+      "text": "Operator system training"
+    }
+  ],
+  "queries": [
+    {
+      "id": "backup_0",
+      "family": "backup",
+      "split": "dev",
+      "text": "Создание запасной копии документов",
+      "relevant": [
+        "backup_ru",
+        "backup_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "backup_1",
+      "family": "backup",
+      "split": "dev",
+      "text": "Сохранение архива на случай утраты",
+      "relevant": [
+        "backup_ru",
+        "backup_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "backup_2",
+      "family": "backup",
+      "split": "dev",
+      "text": "How to back up document archives",
+      "relevant": [
+        "backup_ru",
+        "backup_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "backup_3",
+      "family": "backup",
+      "split": "dev",
+      "text": "Maintaining a recoverable archive copy",
+      "relevant": [
+        "backup_ru",
+        "backup_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "restore_0",
+      "family": "restore",
+      "split": "dev",
+      "text": "Возврат документов после потери",
+      "relevant": [
+        "restore_ru",
+        "restore_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "restore_1",
+      "family": "restore",
+      "split": "dev",
+      "text": "Развёртывание ранее сохранённого архива",
+      "relevant": [
+        "restore_ru",
+        "restore_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "restore_2",
+      "family": "restore",
+      "split": "dev",
+      "text": "Recover lost archive documents",
+      "relevant": [
+        "restore_ru",
+        "restore_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "restore_3",
+      "family": "restore",
+      "split": "dev",
+      "text": "Restoring files from backup media",
+      "relevant": [
+        "restore_ru",
+        "restore_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "retention_0",
+      "family": "retention",
+      "split": "dev",
+      "text": "Когда удалять старые записи событий",
+      "relevant": [
+        "retention_ru",
+        "retention_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "retention_1",
+      "family": "retention",
+      "split": "dev",
+      "text": "Длительность сохранения логов",
+      "relevant": [
+        "retention_ru",
+        "retention_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "retention_2",
+      "family": "retention",
+      "split": "dev",
+      "text": "How long are event records kept",
+      "relevant": [
+        "retention_ru",
+        "retention_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "retention_3",
+      "family": "retention",
+      "split": "dev",
+      "text": "Expiry policy for historical logs",
+      "relevant": [
+        "retention_ru",
+        "retention_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "encryption_0",
+      "family": "encryption",
+      "split": "dev",
+      "text": "Защита файлов криптографией в хранилище",
+      "relevant": [
+        "encryption_ru",
+        "encryption_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "encryption_1",
+      "family": "encryption",
+      "split": "dev",
+      "text": "Зашифрованное хранение документов",
+      "relevant": [
+        "encryption_ru",
+        "encryption_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "encryption_2",
+      "family": "encryption",
+      "split": "dev",
+      "text": "Protecting stored files with encryption",
+      "relevant": [
+        "encryption_ru",
+        "encryption_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "encryption_3",
+      "family": "encryption",
+      "split": "dev",
+      "text": "Cryptographic protection for disk data",
+      "relevant": [
+        "encryption_ru",
+        "encryption_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "rotation_0",
+      "family": "rotation",
+      "split": "dev",
+      "text": "Плановая смена криптографических ключей",
+      "relevant": [
+        "rotation_ru",
+        "rotation_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "rotation_1",
+      "family": "rotation",
+      "split": "dev",
+      "text": "Обновление ключевого материала",
+      "relevant": [
+        "rotation_ru",
+        "rotation_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "rotation_2",
+      "family": "rotation",
+      "split": "dev",
+      "text": "Replacing encryption keys periodically",
+      "relevant": [
+        "rotation_ru",
+        "rotation_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "rotation_3",
+      "family": "rotation",
+      "split": "dev",
+      "text": "Cryptographic key renewal schedule",
+      "relevant": [
+        "rotation_ru",
+        "rotation_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "authentication_0",
+      "family": "authentication",
+      "split": "dev",
+      "text": "Подтверждение личности при входе",
+      "relevant": [
+        "authentication_ru",
+        "authentication_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "authentication_1",
+      "family": "authentication",
+      "split": "dev",
+      "text": "Проверка учётных данных пользователя",
+      "relevant": [
+        "authentication_ru",
+        "authentication_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "authentication_2",
+      "family": "authentication",
+      "split": "dev",
+      "text": "Verifying who is signing in",
+      "relevant": [
+        "authentication_ru",
+        "authentication_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "authentication_3",
+      "family": "authentication",
+      "split": "dev",
+      "text": "Identity verification at login",
+      "relevant": [
+        "authentication_ru",
+        "authentication_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "authorization_0",
+      "family": "authorization",
+      "split": "dev",
+      "text": "Какие действия разрешены пользователю",
+      "relevant": [
+        "authorization_ru",
+        "authorization_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "authorization_1",
+      "family": "authorization",
+      "split": "dev",
+      "text": "Разрешения на чтение и изменение файлов",
+      "relevant": [
+        "authorization_ru",
+        "authorization_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "authorization_2",
+      "family": "authorization",
+      "split": "dev",
+      "text": "Checking permission to edit documents",
+      "relevant": [
+        "authorization_ru",
+        "authorization_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "authorization_3",
+      "family": "authorization",
+      "split": "dev",
+      "text": "Controlling allowed user operations",
+      "relevant": [
+        "authorization_ru",
+        "authorization_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "revocation_0",
+      "family": "revocation",
+      "split": "dev",
+      "text": "Закрытие доступа ушедшему сотруднику",
+      "relevant": [
+        "revocation_ru",
+        "revocation_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "revocation_1",
+      "family": "revocation",
+      "split": "dev",
+      "text": "Блокировка полномочий после увольнения",
+      "relevant": [
+        "revocation_ru",
+        "revocation_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "revocation_2",
+      "family": "revocation",
+      "split": "dev",
+      "text": "Removing access when staff leave",
+      "relevant": [
+        "revocation_ru",
+        "revocation_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "revocation_3",
+      "family": "revocation",
+      "split": "dev",
+      "text": "Deprovisioning a departed employee",
+      "relevant": [
+        "revocation_ru",
+        "revocation_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "sessions_0",
+      "family": "sessions",
+      "split": "dev",
+      "text": "Выход из системы после простоя",
+      "relevant": [
+        "sessions_ru",
+        "sessions_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "sessions_1",
+      "family": "sessions",
+      "split": "dev",
+      "text": "Таймаут сессии без действий",
+      "relevant": [
+        "sessions_ru",
+        "sessions_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "sessions_2",
+      "family": "sessions",
+      "split": "dev",
+      "text": "Signing out inactive sessions",
+      "relevant": [
+        "sessions_ru",
+        "sessions_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "sessions_3",
+      "family": "sessions",
+      "split": "dev",
+      "text": "Session timeout after inactivity",
+      "relevant": [
+        "sessions_ru",
+        "sessions_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "password_0",
+      "family": "password",
+      "split": "dev",
+      "text": "Требования к секретной фразе входа",
+      "relevant": [
+        "password_ru",
+        "password_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "password_1",
+      "family": "password",
+      "split": "dev",
+      "text": "Правила сложности пользовательского пароля",
+      "relevant": [
+        "password_ru",
+        "password_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "password_2",
+      "family": "password",
+      "split": "dev",
+      "text": "Rules for login password strength",
+      "relevant": [
+        "password_ru",
+        "password_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "password_3",
+      "family": "password",
+      "split": "dev",
+      "text": "Required properties of account passwords",
+      "relevant": [
+        "password_ru",
+        "password_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "firewall_0",
+      "family": "firewall",
+      "split": "dev",
+      "text": "Блокировка сетевых соединений по правилам",
+      "relevant": [
+        "firewall_ru",
+        "firewall_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "firewall_1",
+      "family": "firewall",
+      "split": "dev",
+      "text": "Правила разрешения пакетов на фаерволе",
+      "relevant": [
+        "firewall_ru",
+        "firewall_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "firewall_2",
+      "family": "firewall",
+      "split": "dev",
+      "text": "Allowing network traffic through a firewall",
+      "relevant": [
+        "firewall_ru",
+        "firewall_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "firewall_3",
+      "family": "firewall",
+      "split": "dev",
+      "text": "Packet filtering rules at the network boundary",
+      "relevant": [
+        "firewall_ru",
+        "firewall_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "dns_0",
+      "family": "dns",
+      "split": "dev",
+      "text": "Преобразование имени узла в сетевой адрес",
+      "relevant": [
+        "dns_ru",
+        "dns_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "dns_1",
+      "family": "dns",
+      "split": "dev",
+      "text": "Поиск адреса сервера по домену",
+      "relevant": [
+        "dns_ru",
+        "dns_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "dns_2",
+      "family": "dns",
+      "split": "dev",
+      "text": "Looking up an IP address by hostname",
+      "relevant": [
+        "dns_ru",
+        "dns_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "dns_3",
+      "family": "dns",
+      "split": "dev",
+      "text": "Resolving server names to addresses",
+      "relevant": [
+        "dns_ru",
+        "dns_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "routing_0",
+      "family": "routing",
+      "split": "dev",
+      "text": "Выбор пути передачи IP-пакетов",
+      "relevant": [
+        "routing_ru",
+        "routing_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "routing_1",
+      "family": "routing",
+      "split": "dev",
+      "text": "Определение следующего сетевого узла",
+      "relevant": [
+        "routing_ru",
+        "routing_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "routing_2",
+      "family": "routing",
+      "split": "dev",
+      "text": "Selecting the next hop for packets",
+      "relevant": [
+        "routing_ru",
+        "routing_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "routing_3",
+      "family": "routing",
+      "split": "dev",
+      "text": "How network packets choose a route",
+      "relevant": [
+        "routing_ru",
+        "routing_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "vpn_0",
+      "family": "vpn",
+      "split": "dev",
+      "text": "Подключение к сети через шифрованный туннель",
+      "relevant": [
+        "vpn_ru",
+        "vpn_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "vpn_1",
+      "family": "vpn",
+      "split": "dev",
+      "text": "Виртуальная частная сеть для удалённой работы",
+      "relevant": [
+        "vpn_ru",
+        "vpn_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "vpn_2",
+      "family": "vpn",
+      "split": "dev",
+      "text": "Encrypted tunnel for remote network access",
+      "relevant": [
+        "vpn_ru",
+        "vpn_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "vpn_3",
+      "family": "vpn",
+      "split": "dev",
+      "text": "Connecting remotely through a private tunnel",
+      "relevant": [
+        "vpn_ru",
+        "vpn_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "tls_0",
+      "family": "tls",
+      "split": "dev",
+      "text": "Контроль подлинности HTTPS-сертификата",
+      "relevant": [
+        "tls_ru",
+        "tls_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "tls_1",
+      "family": "tls",
+      "split": "dev",
+      "text": "Проверка цепочки доверия сервера",
+      "relevant": [
+        "tls_ru",
+        "tls_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "tls_2",
+      "family": "tls",
+      "split": "dev",
+      "text": "Validating a server certificate chain",
+      "relevant": [
+        "tls_ru",
+        "tls_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "tls_3",
+      "family": "tls",
+      "split": "dev",
+      "text": "Checking trust before an encrypted web connection",
+      "relevant": [
+        "tls_ru",
+        "tls_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "loadbalance_0",
+      "family": "loadbalance",
+      "split": "dev",
+      "text": "Направление обращений между серверами",
+      "relevant": [
+        "loadbalance_ru",
+        "loadbalance_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "loadbalance_1",
+      "family": "loadbalance",
+      "split": "dev",
+      "text": "Балансировка клиентской нагрузки",
+      "relevant": [
+        "loadbalance_ru",
+        "loadbalance_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "loadbalance_2",
+      "family": "loadbalance",
+      "split": "dev",
+      "text": "Distributing client requests across servers",
+      "relevant": [
+        "loadbalance_ru",
+        "loadbalance_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "loadbalance_3",
+      "family": "loadbalance",
+      "split": "dev",
+      "text": "Routing incoming traffic among service instances",
+      "relevant": [
+        "loadbalance_ru",
+        "loadbalance_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "ratelimit_0",
+      "family": "ratelimit",
+      "split": "dev",
+      "text": "Лимит обращений клиента за минуту",
+      "relevant": [
+        "ratelimit_ru",
+        "ratelimit_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "ratelimit_1",
+      "family": "ratelimit",
+      "split": "dev",
+      "text": "Защита API от слишком частых вызовов",
+      "relevant": [
+        "ratelimit_ru",
+        "ratelimit_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "ratelimit_2",
+      "family": "ratelimit",
+      "split": "dev",
+      "text": "Limiting requests per client per minute",
+      "relevant": [
+        "ratelimit_ru",
+        "ratelimit_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "ratelimit_3",
+      "family": "ratelimit",
+      "split": "dev",
+      "text": "Throttling excessive API traffic",
+      "relevant": [
+        "ratelimit_ru",
+        "ratelimit_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "retry_0",
+      "family": "retry",
+      "split": "dev",
+      "text": "Повторная попытка после временной сетевой ошибки",
+      "relevant": [
+        "retry_ru",
+        "retry_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "retry_1",
+      "family": "retry",
+      "split": "dev",
+      "text": "Возобновление запроса после таймаута",
+      "relevant": [
+        "retry_ru",
+        "retry_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "retry_2",
+      "family": "retry",
+      "split": "dev",
+      "text": "Retrying a timed out HTTP request",
+      "relevant": [
+        "retry_ru",
+        "retry_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "retry_3",
+      "family": "retry",
+      "split": "dev",
+      "text": "Repeating a request after a temporary failure",
+      "relevant": [
+        "retry_ru",
+        "retry_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "idempotency_0",
+      "family": "idempotency",
+      "split": "dev",
+      "text": "Предотвращение повторного эффекта запроса",
+      "relevant": [
+        "idempotency_ru",
+        "idempotency_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "idempotency_1",
+      "family": "idempotency",
+      "split": "dev",
+      "text": "Безопасное повторение одной операции",
+      "relevant": [
+        "idempotency_ru",
+        "idempotency_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "idempotency_2",
+      "family": "idempotency",
+      "split": "dev",
+      "text": "Avoiding duplicate effects when a request repeats",
+      "relevant": [
+        "idempotency_ru",
+        "idempotency_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "idempotency_3",
+      "family": "idempotency",
+      "split": "dev",
+      "text": "Making repeated operations safe",
+      "relevant": [
+        "idempotency_ru",
+        "idempotency_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "queue_0",
+      "family": "queue",
+      "split": "dev",
+      "text": "Ожидающие выполнения задачи сервера",
+      "relevant": [
+        "queue_ru",
+        "queue_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "queue_1",
+      "family": "queue",
+      "split": "dev",
+      "text": "Постановка работы в очередь обработчика",
+      "relevant": [
+        "queue_ru",
+        "queue_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "queue_2",
+      "family": "queue",
+      "split": "dev",
+      "text": "Scheduling pending background work",
+      "relevant": [
+        "queue_ru",
+        "queue_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "queue_3",
+      "family": "queue",
+      "split": "dev",
+      "text": "Queueing jobs before worker execution",
+      "relevant": [
+        "queue_ru",
+        "queue_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "cache_0",
+      "family": "cache",
+      "split": "dev",
+      "text": "Повторное использование сохранённых ответов",
+      "relevant": [
+        "cache_ru",
+        "cache_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "cache_1",
+      "family": "cache",
+      "split": "dev",
+      "text": "Хранение результата для следующего запроса",
+      "relevant": [
+        "cache_ru",
+        "cache_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "cache_2",
+      "family": "cache",
+      "split": "dev",
+      "text": "Reusing a previously computed response",
+      "relevant": [
+        "cache_ru",
+        "cache_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "cache_3",
+      "family": "cache",
+      "split": "dev",
+      "text": "Caching service output for later requests",
+      "relevant": [
+        "cache_ru",
+        "cache_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "replication_0",
+      "family": "replication",
+      "split": "dev",
+      "text": "Синхронизация копий базы на узлах",
+      "relevant": [
+        "replication_ru",
+        "replication_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "replication_1",
+      "family": "replication",
+      "split": "dev",
+      "text": "Передача изменений между репликами",
+      "relevant": [
+        "replication_ru",
+        "replication_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "replication_2",
+      "family": "replication",
+      "split": "dev",
+      "text": "Synchronizing database copies on servers",
+      "relevant": [
+        "replication_ru",
+        "replication_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "replication_3",
+      "family": "replication",
+      "split": "dev",
+      "text": "Propagating database updates to replicas",
+      "relevant": [
+        "replication_ru",
+        "replication_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "transaction_0",
+      "family": "transaction",
+      "split": "dev",
+      "text": "Фиксация группы изменений целиком",
+      "relevant": [
+        "transaction_ru",
+        "transaction_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "transaction_1",
+      "family": "transaction",
+      "split": "dev",
+      "text": "Откат незавершённых операций в БД",
+      "relevant": [
+        "transaction_ru",
+        "transaction_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "transaction_2",
+      "family": "transaction",
+      "split": "dev",
+      "text": "Committing a group of changes atomically",
+      "relevant": [
+        "transaction_ru",
+        "transaction_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "transaction_3",
+      "family": "transaction",
+      "split": "dev",
+      "text": "Rolling back incomplete database work",
+      "relevant": [
+        "transaction_ru",
+        "transaction_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "index_0",
+      "family": "index",
+      "split": "dev",
+      "text": "Ускорение выборки строк по ключу",
+      "relevant": [
+        "index_ru",
+        "index_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "index_1",
+      "family": "index",
+      "split": "dev",
+      "text": "Поисковый индекс реляционной таблицы",
+      "relevant": [
+        "index_ru",
+        "index_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "index_2",
+      "family": "index",
+      "split": "dev",
+      "text": "Speeding up row lookups with a database index",
+      "relevant": [
+        "index_ru",
+        "index_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "index_3",
+      "family": "index",
+      "split": "dev",
+      "text": "Indexing a table for faster SQL filters",
+      "relevant": [
+        "index_ru",
+        "index_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "storage_0",
+      "family": "storage",
+      "split": "dev",
+      "text": "Проверка остатка ёмкости хранилища",
+      "relevant": [
+        "storage_ru",
+        "storage_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "storage_1",
+      "family": "storage",
+      "split": "dev",
+      "text": "Предупреждение о заполнении диска",
+      "relevant": [
+        "storage_ru",
+        "storage_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "storage_2",
+      "family": "storage",
+      "split": "dev",
+      "text": "Monitoring remaining disk capacity",
+      "relevant": [
+        "storage_ru",
+        "storage_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "storage_3",
+      "family": "storage",
+      "split": "dev",
+      "text": "Alerting when storage space runs low",
+      "relevant": [
+        "storage_ru",
+        "storage_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "calibration_0",
+      "family": "calibration",
+      "split": "test",
+      "text": "Настройка точности термодатчика по эталону",
+      "relevant": [
+        "calibration_ru",
+        "calibration_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "calibration_1",
+      "family": "calibration",
+      "split": "test",
+      "text": "Сверка измерителя температуры с образцом",
+      "relevant": [
+        "calibration_ru",
+        "calibration_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "calibration_2",
+      "family": "calibration",
+      "split": "test",
+      "text": "Calibrating a thermal probe against a reference",
+      "relevant": [
+        "calibration_ru",
+        "calibration_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "calibration_3",
+      "family": "calibration",
+      "split": "test",
+      "text": "Adjusting temperature sensor accuracy",
+      "relevant": [
+        "calibration_ru",
+        "calibration_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "pressure_0",
+      "family": "pressure",
+      "split": "test",
+      "text": "Проверка точности прибора давления",
+      "relevant": [
+        "pressure_ru",
+        "pressure_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "pressure_1",
+      "family": "pressure",
+      "split": "test",
+      "text": "Сравнение показаний манометра с эталоном",
+      "relevant": [
+        "pressure_ru",
+        "pressure_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "pressure_2",
+      "family": "pressure",
+      "split": "test",
+      "text": "Verifying a pressure meter reading",
+      "relevant": [
+        "pressure_ru",
+        "pressure_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "pressure_3",
+      "family": "pressure",
+      "split": "test",
+      "text": "Checking pressure gauge measurement accuracy",
+      "relevant": [
+        "pressure_ru",
+        "pressure_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "vibration_0",
+      "family": "vibration",
+      "split": "test",
+      "text": "Поиск износа подшипника по колебаниям",
+      "relevant": [
+        "vibration_ru",
+        "vibration_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "vibration_1",
+      "family": "vibration",
+      "split": "test",
+      "text": "Вибрационный контроль опорного узла",
+      "relevant": [
+        "vibration_ru",
+        "vibration_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "vibration_2",
+      "family": "vibration",
+      "split": "test",
+      "text": "Detecting bearing wear from vibration",
+      "relevant": [
+        "vibration_ru",
+        "vibration_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "vibration_3",
+      "family": "vibration",
+      "split": "test",
+      "text": "Analyzing oscillations in a bearing assembly",
+      "relevant": [
+        "vibration_ru",
+        "vibration_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "lubrication_0",
+      "family": "lubrication",
+      "split": "test",
+      "text": "Нанесение смазочного материала на узлы",
+      "relevant": [
+        "lubrication_ru",
+        "lubrication_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "lubrication_1",
+      "family": "lubrication",
+      "split": "test",
+      "text": "Обслуживание трущихся деталей",
+      "relevant": [
+        "lubrication_ru",
+        "lubrication_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "lubrication_2",
+      "family": "lubrication",
+      "split": "test",
+      "text": "Applying lubricant to moving parts",
+      "relevant": [
+        "lubrication_ru",
+        "lubrication_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "lubrication_3",
+      "family": "lubrication",
+      "split": "test",
+      "text": "Lubrication maintenance for friction surfaces",
+      "relevant": [
+        "lubrication_ru",
+        "lubrication_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "lockout_0",
+      "family": "lockout",
+      "split": "test",
+      "text": "Отключение и запирание источника энергии",
+      "relevant": [
+        "lockout_ru",
+        "lockout_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "lockout_1",
+      "family": "lockout",
+      "split": "test",
+      "text": "Защита от пуска во время ремонта",
+      "relevant": [
+        "lockout_ru",
+        "lockout_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "lockout_2",
+      "family": "lockout",
+      "split": "test",
+      "text": "Isolating power before equipment repair",
+      "relevant": [
+        "lockout_ru",
+        "lockout_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "lockout_3",
+      "family": "lockout",
+      "split": "test",
+      "text": "Preventing accidental startup during maintenance",
+      "relevant": [
+        "lockout_ru",
+        "lockout_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "ppe_0",
+      "family": "ppe",
+      "split": "test",
+      "text": "Обязательная защитная экипировка работника",
+      "relevant": [
+        "ppe_ru",
+        "ppe_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "ppe_1",
+      "family": "ppe",
+      "split": "test",
+      "text": "Выбор каски и защитных очков",
+      "relevant": [
+        "ppe_ru",
+        "ppe_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "ppe_2",
+      "family": "ppe",
+      "split": "test",
+      "text": "Required protective gear for operators",
+      "relevant": [
+        "ppe_ru",
+        "ppe_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "ppe_3",
+      "family": "ppe",
+      "split": "test",
+      "text": "Selecting personal safety equipment for work",
+      "relevant": [
+        "ppe_ru",
+        "ppe_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "fire_0",
+      "family": "fire",
+      "split": "test",
+      "text": "Действия сотрудника при возгорании",
+      "relevant": [
+        "fire_ru",
+        "fire_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "fire_1",
+      "family": "fire",
+      "split": "test",
+      "text": "Пожарная тревога и первичные меры",
+      "relevant": [
+        "fire_ru",
+        "fire_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "fire_2",
+      "family": "fire",
+      "split": "test",
+      "text": "What to do when a fire starts",
+      "relevant": [
+        "fire_ru",
+        "fire_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "fire_3",
+      "family": "fire",
+      "split": "test",
+      "text": "Initial response to a fire alarm",
+      "relevant": [
+        "fire_ru",
+        "fire_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "evacuation_0",
+      "family": "evacuation",
+      "split": "test",
+      "text": "Выход сотрудников к месту сбора",
+      "relevant": [
+        "evacuation_ru",
+        "evacuation_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "evacuation_1",
+      "family": "evacuation",
+      "split": "test",
+      "text": "Организованное покидание здания",
+      "relevant": [
+        "evacuation_ru",
+        "evacuation_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "evacuation_2",
+      "family": "evacuation",
+      "split": "test",
+      "text": "Moving personnel to the assembly point",
+      "relevant": [
+        "evacuation_ru",
+        "evacuation_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "evacuation_3",
+      "family": "evacuation",
+      "split": "test",
+      "text": "Leaving the building during an emergency",
+      "relevant": [
+        "evacuation_ru",
+        "evacuation_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "firstaid_0",
+      "family": "firstaid",
+      "split": "test",
+      "text": "Начальная помощь человеку до приезда врача",
+      "relevant": [
+        "firstaid_ru",
+        "firstaid_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "firstaid_1",
+      "family": "firstaid",
+      "split": "test",
+      "text": "Доврачебные действия при травме",
+      "relevant": [
+        "firstaid_ru",
+        "firstaid_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "firstaid_2",
+      "family": "firstaid",
+      "split": "test",
+      "text": "Immediate care before medical staff arrive",
+      "relevant": [
+        "firstaid_ru",
+        "firstaid_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "firstaid_3",
+      "family": "firstaid",
+      "split": "test",
+      "text": "Providing initial aid after an injury",
+      "relevant": [
+        "firstaid_ru",
+        "firstaid_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "waste_0",
+      "family": "waste",
+      "split": "test",
+      "text": "Передача неисправных плат на переработку",
+      "relevant": [
+        "waste_ru",
+        "waste_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "waste_1",
+      "family": "waste",
+      "split": "test",
+      "text": "Сбор отходов электронной аппаратуры",
+      "relevant": [
+        "waste_ru",
+        "waste_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "waste_2",
+      "family": "waste",
+      "split": "test",
+      "text": "Recycling discarded circuit boards",
+      "relevant": [
+        "waste_ru",
+        "waste_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "waste_3",
+      "family": "waste",
+      "split": "test",
+      "text": "Disposing of electronic equipment waste",
+      "relevant": [
+        "waste_ru",
+        "waste_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "acceptance_0",
+      "family": "acceptance",
+      "split": "test",
+      "text": "Проверка устройства перед вводом в эксплуатацию",
+      "relevant": [
+        "acceptance_ru",
+        "acceptance_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "acceptance_1",
+      "family": "acceptance",
+      "split": "test",
+      "text": "Испытания поставленного оборудования при приёмке",
+      "relevant": [
+        "acceptance_ru",
+        "acceptance_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "acceptance_2",
+      "family": "acceptance",
+      "split": "test",
+      "text": "Testing delivered equipment before acceptance",
+      "relevant": [
+        "acceptance_ru",
+        "acceptance_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "acceptance_3",
+      "family": "acceptance",
+      "split": "test",
+      "text": "Commissioning acceptance checks for a new device",
+      "relevant": [
+        "acceptance_ru",
+        "acceptance_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "inventory_0",
+      "family": "inventory",
+      "split": "test",
+      "text": "Сверка фактических устройств с учётным перечнем",
+      "relevant": [
+        "inventory_ru",
+        "inventory_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "inventory_1",
+      "family": "inventory",
+      "split": "test",
+      "text": "Пересчёт и учёт технических активов",
+      "relevant": [
+        "inventory_ru",
+        "inventory_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "inventory_2",
+      "family": "inventory",
+      "split": "test",
+      "text": "Reconciling physical devices with the asset register",
+      "relevant": [
+        "inventory_ru",
+        "inventory_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "inventory_3",
+      "family": "inventory",
+      "split": "test",
+      "text": "Counting equipment during an inventory audit",
+      "relevant": [
+        "inventory_ru",
+        "inventory_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "procurement_0",
+      "family": "procurement",
+      "split": "test",
+      "text": "Заказ комплектующих для ремонта",
+      "relevant": [
+        "procurement_ru",
+        "procurement_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "procurement_1",
+      "family": "procurement",
+      "split": "test",
+      "text": "Приобретение сменных деталей",
+      "relevant": [
+        "procurement_ru",
+        "procurement_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "procurement_2",
+      "family": "procurement",
+      "split": "test",
+      "text": "Ordering replacement components for repairs",
+      "relevant": [
+        "procurement_ru",
+        "procurement_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "procurement_3",
+      "family": "procurement",
+      "split": "test",
+      "text": "Purchasing maintenance spare parts",
+      "relevant": [
+        "procurement_ru",
+        "procurement_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "warranty_0",
+      "family": "warranty",
+      "split": "test",
+      "text": "Возврат неисправного изделия по гарантии",
+      "relevant": [
+        "warranty_ru",
+        "warranty_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "warranty_1",
+      "family": "warranty",
+      "split": "test",
+      "text": "Подача претензии о гарантийном ремонте",
+      "relevant": [
+        "warranty_ru",
+        "warranty_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "warranty_2",
+      "family": "warranty",
+      "split": "test",
+      "text": "Requesting repair under the supplier warranty",
+      "relevant": [
+        "warranty_ru",
+        "warranty_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "warranty_3",
+      "family": "warranty",
+      "split": "test",
+      "text": "Submitting a warranty claim for faulty equipment",
+      "relevant": [
+        "warranty_ru",
+        "warranty_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "version_0",
+      "family": "version",
+      "split": "test",
+      "text": "Учёт редакций эксплуатационной инструкции",
+      "relevant": [
+        "version_ru",
+        "version_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "version_1",
+      "family": "version",
+      "split": "test",
+      "text": "Отслеживание изменений версий руководства",
+      "relevant": [
+        "version_ru",
+        "version_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "version_2",
+      "family": "version",
+      "split": "test",
+      "text": "Tracking revisions of an operating manual",
+      "relevant": [
+        "version_ru",
+        "version_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "version_3",
+      "family": "version",
+      "split": "test",
+      "text": "Version management for technical instructions",
+      "relevant": [
+        "version_ru",
+        "version_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "approval_0",
+      "family": "approval",
+      "split": "test",
+      "text": "Утверждение новой редакции инструкции",
+      "relevant": [
+        "approval_ru",
+        "approval_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "approval_1",
+      "family": "approval",
+      "split": "test",
+      "text": "Проверка правок согласующим лицом",
+      "relevant": [
+        "approval_ru",
+        "approval_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "approval_2",
+      "family": "approval",
+      "split": "test",
+      "text": "Approving a revised technical instruction",
+      "relevant": [
+        "approval_ru",
+        "approval_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "approval_3",
+      "family": "approval",
+      "split": "test",
+      "text": "Reviewing document changes before authorization",
+      "relevant": [
+        "approval_ru",
+        "approval_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "trace_0",
+      "family": "trace",
+      "split": "test",
+      "text": "Связь требования с проверяющим тестом",
+      "relevant": [
+        "trace_ru",
+        "trace_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "trace_1",
+      "family": "trace",
+      "split": "test",
+      "text": "Отслеживание происхождения технического требования",
+      "relevant": [
+        "trace_ru",
+        "trace_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "trace_2",
+      "family": "trace",
+      "split": "test",
+      "text": "Linking a requirement to its verification test",
+      "relevant": [
+        "trace_ru",
+        "trace_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "trace_3",
+      "family": "trace",
+      "split": "test",
+      "text": "Tracing a specification item to its source",
+      "relevant": [
+        "trace_ru",
+        "trace_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "unit_0",
+      "family": "unit",
+      "split": "test",
+      "text": "Проверка отдельной функции изолированно",
+      "relevant": [
+        "unit_ru",
+        "unit_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "unit_1",
+      "family": "unit",
+      "split": "test",
+      "text": "Тестирование небольшого модуля без зависимостей",
+      "relevant": [
+        "unit_ru",
+        "unit_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "unit_2",
+      "family": "unit",
+      "split": "test",
+      "text": "Testing an individual function in isolation",
+      "relevant": [
+        "unit_ru",
+        "unit_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "unit_3",
+      "family": "unit",
+      "split": "test",
+      "text": "Verifying one software component with unit tests",
+      "relevant": [
+        "unit_ru",
+        "unit_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "integration_0",
+      "family": "integration",
+      "split": "test",
+      "text": "Проверка взаимодействия модулей приложения",
+      "relevant": [
+        "integration_ru",
+        "integration_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "integration_1",
+      "family": "integration",
+      "split": "test",
+      "text": "Совместный тест подсистем через интерфейсы",
+      "relevant": [
+        "integration_ru",
+        "integration_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "integration_2",
+      "family": "integration",
+      "split": "test",
+      "text": "Testing communication between software modules",
+      "relevant": [
+        "integration_ru",
+        "integration_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "integration_3",
+      "family": "integration",
+      "split": "test",
+      "text": "Verifying subsystem interfaces together",
+      "relevant": [
+        "integration_ru",
+        "integration_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "regression_0",
+      "family": "regression",
+      "split": "test",
+      "text": "Поиск поломок прежних функций после правок",
+      "relevant": [
+        "regression_ru",
+        "regression_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "regression_1",
+      "family": "regression",
+      "split": "test",
+      "text": "Повтор прежних тестов новой версии",
+      "relevant": [
+        "regression_ru",
+        "regression_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "regression_2",
+      "family": "regression",
+      "split": "test",
+      "text": "Checking existing features after a software update",
+      "relevant": [
+        "regression_ru",
+        "regression_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "regression_3",
+      "family": "regression",
+      "split": "test",
+      "text": "Rerunning checks to detect regressions",
+      "relevant": [
+        "regression_ru",
+        "regression_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "release_0",
+      "family": "release",
+      "split": "test",
+      "text": "Публикация подготовленной сборки программы",
+      "relevant": [
+        "release_ru",
+        "release_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "release_1",
+      "family": "release",
+      "split": "test",
+      "text": "Развёртывание очередного релиза",
+      "relevant": [
+        "release_ru",
+        "release_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "release_2",
+      "family": "release",
+      "split": "test",
+      "text": "Publishing a prepared software build",
+      "relevant": [
+        "release_ru",
+        "release_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "release_3",
+      "family": "release",
+      "split": "test",
+      "text": "Deploying a new application release",
+      "relevant": [
+        "release_ru",
+        "release_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "rollback_0",
+      "family": "rollback",
+      "split": "test",
+      "text": "Возврат предыдущей версии после сбоя релиза",
+      "relevant": [
+        "rollback_ru",
+        "rollback_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "rollback_1",
+      "family": "rollback",
+      "split": "test",
+      "text": "Отмена неисправного развёртывания",
+      "relevant": [
+        "rollback_ru",
+        "rollback_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "rollback_2",
+      "family": "rollback",
+      "split": "test",
+      "text": "Returning to the previous application version",
+      "relevant": [
+        "rollback_ru",
+        "rollback_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "rollback_3",
+      "family": "rollback",
+      "split": "test",
+      "text": "Undoing a faulty software deployment",
+      "relevant": [
+        "rollback_ru",
+        "rollback_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "incident_0",
+      "family": "incident",
+      "split": "test",
+      "text": "Оформление записи о техническом происшествии",
+      "relevant": [
+        "incident_ru",
+        "incident_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "incident_1",
+      "family": "incident",
+      "split": "test",
+      "text": "Исследование причин отказа после инцидента",
+      "relevant": [
+        "incident_ru",
+        "incident_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "incident_2",
+      "family": "incident",
+      "split": "test",
+      "text": "Recording and investigating a technical incident",
+      "relevant": [
+        "incident_ru",
+        "incident_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "incident_3",
+      "family": "incident",
+      "split": "test",
+      "text": "Post-incident analysis of a service failure",
+      "relevant": [
+        "incident_ru",
+        "incident_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "sla_0",
+      "family": "sla",
+      "split": "test",
+      "text": "Проверка соблюдения срока устранения отказа",
+      "relevant": [
+        "sla_ru",
+        "sla_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "sla_1",
+      "family": "sla",
+      "split": "test",
+      "text": "Целевое время возврата услуги в работу",
+      "relevant": [
+        "sla_ru",
+        "sla_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "sla_2",
+      "family": "sla",
+      "split": "test",
+      "text": "Measuring compliance with restoration deadlines",
+      "relevant": [
+        "sla_ru",
+        "sla_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "sla_3",
+      "family": "sla",
+      "split": "test",
+      "text": "Target time for restoring a failed service",
+      "relevant": [
+        "sla_ru",
+        "sla_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "training_0",
+      "family": "training",
+      "split": "test",
+      "text": "Подготовка сотрудника к использованию приложения",
+      "relevant": [
+        "training_ru",
+        "training_en"
+      ],
+      "category": "paraphrase_ru"
+    },
+    {
+      "id": "training_1",
+      "family": "training",
+      "split": "test",
+      "text": "Практическое освоение рабочего интерфейса",
+      "relevant": [
+        "training_ru",
+        "training_en"
+      ],
+      "category": "terminology_ru"
+    },
+    {
+      "id": "training_2",
+      "family": "training",
+      "split": "test",
+      "text": "Teaching staff to operate the application",
+      "relevant": [
+        "training_ru",
+        "training_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "training_3",
+      "family": "training",
+      "split": "test",
+      "text": "Hands-on training for system operators",
+      "relevant": [
+        "training_ru",
+        "training_en"
+      ],
+      "category": "english"
+    },
+    {
+      "id": "unknown_0",
+      "family": "unknown_0",
+      "split": "dev",
+      "text": "Расписание футбольного чемпионата",
+      "relevant": [],
+      "category": "out_of_domain"
+    },
+    {
+      "id": "unknown_1",
+      "family": "unknown_1",
+      "split": "dev",
+      "text": "Рецепт яблочного пирога",
+      "relevant": [],
+      "category": "out_of_domain"
+    },
+    {
+      "id": "unknown_2",
+      "family": "unknown_2",
+      "split": "dev",
+      "text": "Booking concert tickets online",
+      "relevant": [],
+      "category": "out_of_domain"
+    },
+    {
+      "id": "unknown_3",
+      "family": "unknown_3",
+      "split": "dev",
+      "text": "Migratory bird population survey",
+      "relevant": [],
+      "category": "out_of_domain"
+    },
+    {
+      "id": "unknown_4",
+      "family": "unknown_4",
+      "split": "dev",
+      "text": "Параметры",
+      "relevant": [],
+      "category": "ambiguous"
+    },
+    {
+      "id": "unknown_5",
+      "family": "unknown_5",
+      "split": "dev",
+      "text": "Общие положения",
+      "relevant": [],
+      "category": "ambiguous"
+    },
+    {
+      "id": "unknown_6",
+      "family": "unknown_6",
+      "split": "dev",
+      "text": "Settings overview",
+      "relevant": [],
+      "category": "ambiguous"
+    },
+    {
+      "id": "unknown_7",
+      "family": "unknown_7",
+      "split": "dev",
+      "text": "Резервирование места в зрительном зале",
+      "relevant": [],
+      "category": "hard_negative"
+    },
+    {
+      "id": "unknown_8",
+      "family": "unknown_8",
+      "split": "dev",
+      "text": "Ключ к разгадке литературной загадки",
+      "relevant": [],
+      "category": "hard_negative"
+    },
+    {
+      "id": "unknown_9",
+      "family": "unknown_9",
+      "split": "dev",
+      "text": "Маршрут экскурсии по музею",
+      "relevant": [],
+      "category": "hard_negative"
+    },
+    {
+      "id": "unknown_10",
+      "family": "unknown_10",
+      "split": "test",
+      "text": "Фотосинтез у водорослей",
+      "relevant": [],
+      "category": "out_of_domain"
+    },
+    {
+      "id": "unknown_11",
+      "family": "unknown_11",
+      "split": "test",
+      "text": "Составление музыкальной партитуры",
+      "relevant": [],
+      "category": "out_of_domain"
+    },
+    {
+      "id": "unknown_12",
+      "family": "unknown_12",
+      "split": "test",
+      "text": "Bread dough fermentation recipe",
+      "relevant": [],
+      "category": "out_of_domain"
+    },
+    {
+      "id": "unknown_13",
+      "family": "unknown_13",
+      "split": "test",
+      "text": "Telescope survey of distant galaxies",
+      "relevant": [],
+      "category": "out_of_domain"
+    },
+    {
+      "id": "unknown_14",
+      "family": "unknown_14",
+      "split": "test",
+      "text": "Дополнительные сведения",
+      "relevant": [],
+      "category": "ambiguous"
+    },
+    {
+      "id": "unknown_15",
+      "family": "unknown_15",
+      "split": "test",
+      "text": "Описание процесса",
+      "relevant": [],
+      "category": "ambiguous"
+    },
+    {
+      "id": "unknown_16",
+      "family": "unknown_16",
+      "split": "test",
+      "text": "Other information",
+      "relevant": [],
+      "category": "ambiguous"
+    },
+    {
+      "id": "unknown_17",
+      "family": "unknown_17",
+      "split": "test",
+      "text": "Выпуск пара из чайника",
+      "relevant": [],
+      "category": "hard_negative"
+    },
+    {
+      "id": "unknown_18",
+      "family": "unknown_18",
+      "split": "test",
+      "text": "Приёмка художественного произведения зрителем",
+      "relevant": [],
+      "category": "hard_negative"
+    },
+    {
+      "id": "unknown_19",
+      "family": "unknown_19",
+      "split": "test",
+      "text": "Обучение нейронной сети распознаванию картинок",
+      "relevant": [],
+      "category": "hard_negative"
+    }
+  ]
+}

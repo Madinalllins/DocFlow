@@ -1,4 +1,5 @@
 import json
+import logging
 import os
 import re
 import sqlite3
@@ -20,10 +21,15 @@ from .word import Word, text as word_text
 
 ROOT = Path(__file__).resolve().parent
 DEMO = ROOT.parent / 'examples'
+LOG = logging.getLogger('docflow')
+
+def event(name, **fields):
+    """Log identifiers and state only, never prompts, filenames or credentials."""
+    LOG.info(json.dumps({'event': name, **fields}, ensure_ascii=True))
 
 class Settings(BaseModel):
-    base: str = ''
-    model: str = ''
+    base: str = Field(default='', max_length=2048)
+    model: str = Field(default='', max_length=200)
     token: SecretStr = SecretStr('')
     no_think: bool = False
 class Link(BaseModel):
@@ -31,27 +37,30 @@ class Link(BaseModel):
     head: int = Field(ge=0)
     target: int = Field(ge=0)
     rule: str = 'direct'
-    instruction: str = ''
+    instruction: str = Field(default='', max_length=6000)
     tables: bool = True
     figures: bool = True
 class Job(BaseModel):
-    sources: list[str]
+    sources: list[str] = Field(max_length=64)
     template: str
-    links: list[Link]
+    links: list[Link] = Field(max_length=1000)
     service: Settings = Field(default_factory=Settings)
 
 class MatchRequest(BaseModel):
-    sources: list[str]
+    sources: list[str] = Field(max_length=64)
     template: str
-    pairs: list[tuple[str, int, int]] = Field(default_factory=list)
+    pairs: list[tuple[str, int, int]] = Field(default_factory=list, max_length=4096)
     retry: bool = False
 
 class Storage:
-    def __init__(self,folder,workers,days):
+    def __init__(self,folder,workers,days,max_pending=64):
+        if workers < 1 or days < 1 or max_pending < 1:
+            raise ValueError('Workers, retention and queue limit must be positive.')
         self.root = Path(folder)
         self.root.mkdir(parents=True, exist_ok=True)
         self.dbpath = self.root / 'catalog.sqlite3'
         self.days = days
+        self.max_pending = max_pending
         self.pool = ThreadPoolExecutor(max_workers=workers)
         self.index_pool = ThreadPoolExecutor(max_workers=1)
         self.lock = threading.RLock()
@@ -116,6 +125,14 @@ class Storage:
         ident = uuid4().hex
         dest = self.root / (ident + '.docx')
         with self.lock,self.db() as db:
+            if self.stop.is_set():
+                raise HTTPException(503, 'Сервер завершает работу.')
+            if db.execute('SELECT COUNT(*) FROM docs WHERE owner=?', (user,)).fetchone()[0] >= 256:
+                raise HTTPException(429, 'Достигнут лимит документов сеанса.')
+            if db.execute('SELECT COUNT(*) FROM docs').fetchone()[0] >= 2048:
+                raise HTTPException(429, 'Достигнут лимит документов сервера.')
+            if db.execute("SELECT COUNT(*) FROM document_index WHERE status IN ('queued','running')").fetchone()[0] >= 128:
+                raise HTTPException(429, 'Очередь индексации заполнена.')
             dest.write_bytes(data)
             try: db.execute('INSERT INTO docs VALUES(?,?,?,?,?)',(ident,user,name,time.time(),json.dumps(doc.headers,ensure_ascii=False)))
             except Exception: dest.unlink(missing_ok=True); raise
@@ -127,6 +144,10 @@ class Storage:
             state = db.execute('SELECT * FROM document_index WHERE doc_id=?', (ident,)).fetchone()
             if state and (state['status'] in ('queued', 'running') or (state['model'] == embeddings.MODEL_VERSION and (state['status'] == 'done' or not retry))):
                 return
+            if self.stop.is_set():
+                raise HTTPException(503, 'Сервер завершает работу.')
+            if db.execute("SELECT COUNT(*) FROM document_index WHERE status IN ('queued','running')").fetchone()[0] >= 128:
+                raise HTTPException(429, 'Очередь индексации заполнена.')
             db.execute('DELETE FROM vectors WHERE doc_id=?', (ident,))
             db.execute("INSERT OR REPLACE INTO document_index VALUES(?,?,'queued','')", (ident, embeddings.MODEL_VERSION))
             self.index_progress[ident] = dict(phase='queued', done=0, total=0, eta_seconds=None)
@@ -190,6 +211,12 @@ class Storage:
         if not ids or not data.links or len(set(ids)) != len(ids):
             raise ValueError('Загрузите документы и создайте связи.')
         with self.lock,self.db() as db:
+            if self.stop.is_set():
+                raise HTTPException(503, 'Сервер завершает работу.')
+            if db.execute("SELECT COUNT(*) FROM jobs WHERE status IN ('queued','running')").fetchone()[0] >= self.max_pending:
+                raise HTTPException(429, 'Очередь заполнена. Повторите позже.')
+            if db.execute("SELECT COUNT(*) FROM jobs WHERE owner=? AND status IN ('queued','running')", (user,)).fetchone()[0] >= 8:
+                raise HTTPException(429, 'Достигнут лимит заданий сеанса.')
             docs = {i: json.loads(self.doc(db, user, i)['heads']) for i in ids}
             target = self.doc(db, user, data.template)
             heads = json.loads(target['heads'])
@@ -215,12 +242,14 @@ class Storage:
             db.execute("INSERT INTO jobs VALUES(?,?,?,NULL,NULL,'queued','В очереди',0,0,?,?,?,'[]','[]','')",
                        (ident,user,time.time(),len(links),name,json.dumps([*ids,data.template])))
         self.pool.submit(self.work, ident, ids, data.template, links, service)
+        event('job_queued', job_id=ident)
         return ident
     def work(self,ident,ids,template,links,service):
         tmp = self.root / (ident + '.tmp')
         dest = self.root / (ident + '.out')
         try:
             self.update(ident, status='running', started=time.time(), step='Чтение документов')
+            event('job_running', job_id=ident)
             def read(i):
                 return Word((self.root / (i + '.docx')).read_bytes())
             def progress(done, total, step):
@@ -229,9 +258,12 @@ class Storage:
             tmp.write_bytes(result)
             os.replace(tmp, dest)
             self.update(ident, status='done', step='Готово', finished=time.time(), warnings=json.dumps(warnings, ensure_ascii=False), audit=json.dumps(audit, ensure_ascii=False))
+            event('job_done', job_id=ident)
         except Exception as exc:
             msg = str(exc) if isinstance(exc, ValueError) else 'Не удалось обработать структуру DOCX или ответ сервиса.'
+            msg = service.redact(msg)
             self.update(ident, status='error', finished=time.time(), error=msg, step='Сборка остановлена')
+            event('job_error', job_id=ident, error_type=type(exc).__name__)
         finally: tmp.unlink(missing_ok=True)
 
 def app_factory(folder,workers=2,days=30,base='',model='',allowed=()):
@@ -245,6 +277,11 @@ def app_factory(folder,workers=2,days=30,base='',model='',allowed=()):
         return req.state.owner
     @app.middleware('http')
     async def browser_session(req,call):
+        request_id = uuid4().hex
+        req.state.request_id = request_id
+        length = req.headers.get('content-length', '')
+        if length.isdigit() and int(length) > 51 * 1024 ** 2:
+            return JSONResponse({'detail': 'Запрос превышает допустимый размер.'}, status_code=413)
         origin = req.headers.get('origin')
         if req.method not in ('GET','HEAD') and origin and urlsplit(origin).netloc!=req.headers.get('host'):
             return JSONResponse({'detail': 'Запрос с другого сайта отклонён.'}, status_code=403)
@@ -252,12 +289,28 @@ def app_factory(folder,workers=2,days=30,base='',model='',allowed=()):
         fresh = not re.fullmatch('[0-9a-f]{32}', sid)
         req.state.owner = uuid4().hex if fresh else sid
         response = await call(req)
+        response.headers['X-Request-ID'] = request_id
+        event('request_complete', request_id=request_id, method=req.method, status=response.status_code)
         if fresh:
             response.set_cookie('docflow_session', req.state.owner, httponly=True, samesite='strict', secure=req.url.scheme == 'https', max_age=86400 * max(30, days))
         response.headers['X-Content-Type-Options'] = 'nosniff'
         if req.url.path.startswith('/api/'):
             response.headers['Cache-Control'] = 'no-store'
         return response
+    @app.get('/healthz')
+    def health():
+        return {'status': 'ok'}
+    @app.get('/readyz')
+    def ready():
+        store = app.state.store
+        if store.stop.is_set():
+            raise HTTPException(503, 'Server is stopping')
+        try:
+            with store.db() as db:
+                db.execute('SELECT 1').fetchone()
+        except sqlite3.Error:
+            raise HTTPException(503, 'Database unavailable') from None
+        return {'status': 'ready'}
     @app.exception_handler(ValueError)
     async def invalid(req, exc):
         return JSONResponse({'detail': str(exc)}, status_code=400)
@@ -303,7 +356,9 @@ def app_factory(folder,workers=2,days=30,base='',model='',allowed=()):
         return {'message': service(cfg).chat('Ответь одним словом: Готов.', 'Проверка подключения.')[:450]}
     @app.post('/api/jobs',status_code=202)
     def submit(req:Request,data:Job):
-        return {'id': app.state.store.submit(identity(req), data, service(data.service))}
+        ident = app.state.store.submit(identity(req), data, service(data.service))
+        event('job_submitted', request_id=req.state.request_id, job_id=ident)
+        return {'id': ident}
     @app.get('/api/jobs')
     def jobs(req:Request):
         st = app.state.store

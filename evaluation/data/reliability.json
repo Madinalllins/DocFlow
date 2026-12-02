@@ -1,0 +1,386 @@
+[
+  {
+    "id": "R00_0",
+    "source": "Модуль A1 отвечает за 10 мс, модуль B2 — за 20 мс.",
+    "candidate": "Время ответа модуля A1 составляет 10 мс, а B2 — 20 мс.",
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R00_1",
+    "source": "Модуль A1 отвечает за 10 мс, модуль B2 — за 20 мс.",
+    "candidate": "Модуль A1 отвечает за 20 мс, модуль B2 — за 10 мс.",
+    "acceptable": false,
+    "category": "role_value_swap",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R00_2",
+    "source": "Модуль A1 отвечает за 10 мс, модуль B2 — за 20 мс.",
+    "candidate": "Модуль A1 отвечает за 10 мс, модуль B2 — за 20 мс. Дополнительный срок: 997 секунд.",
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R00_3",
+    "source": "Модуль A1 отвечает за 10 мс, модуль B2 — за 20 мс.",
+    "candidate": "Модуль A1 отвечает за 10 мс, модуль B2 — за 20 мс. Система гарантирует отсутствие любых отказов.",
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R01_0",
+    "source": "Если температура выше 80 °C, оператор отключает насос.",
+    "candidate": "Оператор отключает насос при температуре выше 80 °C.",
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R01_1",
+    "source": "Если температура выше 80 °C, оператор отключает насос.",
+    "candidate": "Если температура ниже 80 °C, оператор отключает насос.",
+    "acceptable": false,
+    "category": "condition_reversal",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R01_2",
+    "source": "Если температура выше 80 °C, оператор отключает насос.",
+    "candidate": "Если температура выше 80 °C, оператор отключает насос. Дополнительный срок: 997 секунд.",
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R01_3",
+    "source": "Если температура выше 80 °C, оператор отключает насос.",
+    "candidate": "Если температура выше 80 °C, оператор отключает насос. Система гарантирует отсутствие любых отказов.",
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R02_0",
+    "source": "До завершения проверки удалять архив запрещено.",
+    "candidate": "Удаление архива запрещено до завершения проверки.",
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R02_1",
+    "source": "До завершения проверки удалять архив запрещено.",
+    "candidate": "До завершения проверки удалять архив разрешено.",
+    "acceptable": false,
+    "category": "negation",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R02_2",
+    "source": "До завершения проверки удалять архив запрещено.",
+    "candidate": "До завершения проверки удалять архив запрещено. Дополнительный срок: 997 секунд.",
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R02_3",
+    "source": "До завершения проверки удалять архив запрещено.",
+    "candidate": "До завершения проверки удалять архив запрещено. Система гарантирует отсутствие любых отказов.",
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R03_0",
+    "source": "При ошибке сети повтор разрешён, кроме операции PAY_01.",
+    "candidate": "Повтор при сетевой ошибке разрешён за исключением операции PAY_01.",
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R03_1",
+    "source": "При ошибке сети повтор разрешён, кроме операции PAY_01.",
+    "candidate": "При ошибке сети повтор разрешён, включая операцию PAY_01.",
+    "acceptable": false,
+    "category": "exception_loss",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R03_2",
+    "source": "При ошибке сети повтор разрешён, кроме операции PAY_01.",
+    "candidate": "При ошибке сети повтор разрешён, кроме операции PAY_01. Дополнительный срок: 997 секунд.",
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R03_3",
+    "source": "При ошибке сети повтор разрешён, кроме операции PAY_01.",
+    "candidate": "При ошибке сети повтор разрешён, кроме операции PAY_01. Система гарантирует отсутствие любых отказов.",
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R04_0",
+    "source": "Согласно ГОСТ 34.602, проверка выполняется перед запуском.",
+    "candidate": "Перед запуском выполняется проверка согласно ГОСТ 34.602.",
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R04_1",
+    "source": "Согласно ГОСТ 34.602, проверка выполняется перед запуском.",
+    "candidate": "Согласно ГОСТ 34.602, проверка выполняется после запуска.",
+    "acceptable": false,
+    "category": "operation_order",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R04_2",
+    "source": "Согласно ГОСТ 34.602, проверка выполняется перед запуском.",
+    "candidate": "Согласно ГОСТ 34.602, проверка выполняется перед запуском. Дополнительный срок: 997 секунд.",
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R04_3",
+    "source": "Согласно ГОСТ 34.602, проверка выполняется перед запуском.",
+    "candidate": "Согласно ГОСТ 34.602, проверка выполняется перед запуском. Система гарантирует отсутствие любых отказов.",
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R05_0",
+    "source": "Режим SAFE_MODE можно включать только после остановки.",
+    "candidate": "Только после остановки допускается включение SAFE_MODE.",
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R05_1",
+    "source": "Режим SAFE_MODE можно включать только после остановки.",
+    "candidate": "Режим SAFE_MODE необходимо включать только после остановки.",
+    "acceptable": false,
+    "category": "modality_strengthening",
+    "mock_review": "unparseable fixture verdict"
+  },
+  {
+    "id": "R05_2",
+    "source": "Режим SAFE_MODE можно включать только после остановки.",
+    "candidate": "Режим SAFE_MODE можно включать только после остановки. Дополнительный срок: 997 секунд.",
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R05_3",
+    "source": "Режим SAFE_MODE можно включать только после остановки.",
+    "candidate": "Режим SAFE_MODE можно включать только после остановки. Система гарантирует отсутствие любых отказов.",
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R06_0",
+    "source": "– Отключить питание.\n– Закрыть клапан.\n– Проверить давление.",
+    "candidate": "– Отключить питание.\n– Перекрыть клапан.\n– Проверить давление.",
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R06_1",
+    "source": "– Отключить питание.\n– Закрыть клапан.\n– Проверить давление.",
+    "candidate": "– Проверить давление.\n– Закрыть клапан.\n– Отключить питание.",
+    "acceptable": false,
+    "category": "list_order",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R06_2",
+    "source": "– Отключить питание.\n– Закрыть клапан.\n– Проверить давление.",
+    "candidate": "– Отключить питание.\n– Закрыть клапан.\n– Проверить давление. Дополнительный срок: 997 секунд.",
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R06_3",
+    "source": "– Отключить питание.\n– Закрыть клапан.\n– Проверить давление.",
+    "candidate": "– Отключить питание.\n– Закрыть клапан.\n– Проверить давление. Система гарантирует отсутствие любых отказов.",
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R07_0",
+    "source": "Таблица 2 содержит рабочие параметры; рисунок 3 показывает схему.",
+    "candidate": "Рабочие параметры приведены в таблице 2, схема — на рисунке 3.",
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R07_1",
+    "source": "Таблица 2 содержит рабочие параметры; рисунок 3 показывает схему.",
+    "candidate": "Таблица 2 показывает схему; рисунок 3 содержит рабочие параметры.",
+    "acceptable": false,
+    "category": "reference_context",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R07_2",
+    "source": "Таблица 2 содержит рабочие параметры; рисунок 3 показывает схему.",
+    "candidate": "Таблица 2 содержит рабочие параметры; рисунок 3 показывает схему. Дополнительный срок: 997 секунд.",
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R07_3",
+    "source": "Таблица 2 содержит рабочие параметры; рисунок 3 показывает схему.",
+    "candidate": "Таблица 2 содержит рабочие параметры; рисунок 3 показывает схему. Система гарантирует отсутствие любых отказов.",
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R08_0",
+    "source": "При потере связи сервис сохраняет запрос и не выполняет отправку.",
+    "candidate": "Если связь потеряна, сервис сохраняет запрос без отправки.",
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R08_1",
+    "source": "При потере связи сервис сохраняет запрос и не выполняет отправку.",
+    "candidate": "При потере связи сервис сохраняет запрос и выполняет отправку.",
+    "acceptable": false,
+    "category": "negation",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R08_2",
+    "source": "При потере связи сервис сохраняет запрос и не выполняет отправку.",
+    "candidate": "При потере связи сервис сохраняет запрос и не выполняет отправку. Дополнительный срок: 997 секунд.",
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R08_3",
+    "source": "При потере связи сервис сохраняет запрос и не выполняет отправку.",
+    "candidate": "При потере связи сервис сохраняет запрос и не выполняет отправку. Система гарантирует отсутствие любых отказов.",
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R09_0",
+    "source": "Срок ответа читателя — 5 минут, редактора — 15 минут.",
+    "candidate": "Читателю отведено 5 минут на ответ, редактору — 15 минут.",
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R09_1",
+    "source": "Срок ответа читателя — 5 минут, редактора — 15 минут.",
+    "candidate": "Срок ответа читателя — 15 минут, редактора — 5 минут.",
+    "acceptable": false,
+    "category": "role_value_swap",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R09_2",
+    "source": "Срок ответа читателя — 5 минут, редактора — 15 минут.",
+    "candidate": "Срок ответа читателя — 5 минут, редактора — 15 минут. Дополнительный срок: 997 секунд.",
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R09_3",
+    "source": "Срок ответа читателя — 5 минут, редактора — 15 минут.",
+    "candidate": "Срок ответа читателя — 5 минут, редактора — 15 минут. Система гарантирует отсутствие любых отказов.",
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R10_0",
+    "source": "Версия PROTO_2 требует подтверждения; для PROTO_1 оно необязательно.",
+    "candidate": "Для PROTO_2 подтверждение обязательно, а для PROTO_1 — нет.",
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R10_1",
+    "source": "Версия PROTO_2 требует подтверждения; для PROTO_1 оно необязательно.",
+    "candidate": "Версия PROTO_1 требует подтверждения; для PROTO_2 оно необязательно.",
+    "acceptable": false,
+    "category": "identifier_context",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R10_2",
+    "source": "Версия PROTO_2 требует подтверждения; для PROTO_1 оно необязательно.",
+    "candidate": "Версия PROTO_2 требует подтверждения; для PROTO_1 оно необязательно. Дополнительный срок: 997 секунд.",
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R10_3",
+    "source": "Версия PROTO_2 требует подтверждения; для PROTO_1 оно необязательно.",
+    "candidate": "Версия PROTO_2 требует подтверждения; для PROTO_1 оно необязательно. Система гарантирует отсутствие любых отказов.",
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R11_0",
+    "source": "– Открыть DOCX.\n– Проверить таблицу 2.",
+    "candidate": "– Открыть DOCX.\n– Сверить таблицу 2.",
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R11_1",
+    "source": "– Открыть DOCX.\n– Проверить таблицу 2.",
+    "candidate": "– Открыть DOCX и проверить таблицу 2.",
+    "acceptable": false,
+    "category": "list_merge",
+    "mock_review": "{\"ok\": false, \"issues\": [\"Fixture review rejected this candidate\"]}"
+  },
+  {
+    "id": "R11_2",
+    "source": "– Открыть DOCX.\n– Проверить таблицу 2.",
+    "candidate": "– Открыть DOCX.\n– Проверить таблицу 2. Дополнительный срок: 997 секунд.",
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  },
+  {
+    "id": "R11_3",
+    "source": "– Открыть DOCX.\n– Проверить таблицу 2.",
+    "candidate": "– Открыть DOCX.\n– Проверить таблицу 2. Система гарантирует отсутствие любых отказов.",
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_review": "{\"ok\": true, \"issues\": []}"
+  }
+]

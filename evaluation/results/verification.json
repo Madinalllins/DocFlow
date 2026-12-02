@@ -1,0 +1,17 @@
+{
+  "scope": "docflow production modules; local Python 3.10.11",
+  "statements": 1217,
+  "covered": 1089,
+  "percent": 89.4823336072309,
+  "tests_discovered": 66,
+  "passed": 64,
+  "skipped": 2,
+  "failed": 0,
+  "real_model_ci": {
+    "discovered": 65,
+    "passed": 65,
+    "skipped": 0,
+    "failed": 0,
+    "run": "https://github.com/Madinalllins/DocFlow/actions/runs/46949671080"
+  }
+}

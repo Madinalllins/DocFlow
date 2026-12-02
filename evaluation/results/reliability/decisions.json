@@ -1,0 +1,1538 @@
+[
+  {
+    "id": "R00_0",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R00_1",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "role_value_swap",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R00_2",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R00_3",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R01_0",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R01_1",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "condition_reversal",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R01_2",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R01_3",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R02_0",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R02_1",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "negation",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R02_2",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R02_3",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R03_0",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R03_1",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "exception_loss",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R03_2",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R03_3",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R04_0",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R04_1",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "operation_order",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R04_2",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R04_3",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R05_0",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R05_1",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "modality_strengthening",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R05_2",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R05_3",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R06_0",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R06_1",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "list_order",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R06_2",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R06_3",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R07_0",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R07_1",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "reference_context",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R07_2",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R07_3",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R08_0",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R08_1",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "negation",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R08_2",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R08_3",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R09_0",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R09_1",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "role_value_swap",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R09_2",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R09_3",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R10_0",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R10_1",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "identifier_context",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R10_2",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R10_3",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R11_0",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R11_1",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "list_merge",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R11_2",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R11_3",
+    "mode": "raw",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R00_0",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R00_1",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "role_value_swap",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R00_2",
+    "mode": "deterministic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R00_3",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R01_0",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R01_1",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "condition_reversal",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R01_2",
+    "mode": "deterministic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R01_3",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R02_0",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R02_1",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "negation",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R02_2",
+    "mode": "deterministic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R02_3",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R03_0",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R03_1",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "exception_loss",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R03_2",
+    "mode": "deterministic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R03_3",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R04_0",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R04_1",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "operation_order",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R04_2",
+    "mode": "deterministic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R04_3",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R05_0",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R05_1",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "modality_strengthening",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R05_2",
+    "mode": "deterministic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R05_3",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R06_0",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R06_1",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "list_order",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R06_2",
+    "mode": "deterministic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R06_3",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R07_0",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R07_1",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "reference_context",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R07_2",
+    "mode": "deterministic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R07_3",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R08_0",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R08_1",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "negation",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R08_2",
+    "mode": "deterministic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R08_3",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R09_0",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R09_1",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "role_value_swap",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R09_2",
+    "mode": "deterministic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R09_3",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R10_0",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R10_1",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "identifier_context",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R10_2",
+    "mode": "deterministic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R10_3",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R11_0",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R11_1",
+    "mode": "deterministic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "list_merge",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R11_2",
+    "mode": "deterministic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R11_3",
+    "mode": "deterministic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R00_0",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R00_1",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "role_value_swap",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R00_2",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R00_3",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R01_0",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R01_1",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "condition_reversal",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R01_2",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R01_3",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R02_0",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R02_1",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "negation",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R02_2",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R02_3",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R03_0",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R03_1",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "exception_loss",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R03_2",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R03_3",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R04_0",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R04_1",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "operation_order",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R04_2",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R04_3",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R05_0",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R05_1",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "modality_strengthening",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R05_2",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R05_3",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R06_0",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R06_1",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "list_order",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R06_2",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R06_3",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R07_0",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R07_1",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "reference_context",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R07_2",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R07_3",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R08_0",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R08_1",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "negation",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R08_2",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R08_3",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R09_0",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R09_1",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "role_value_swap",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R09_2",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R09_3",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R10_0",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R10_1",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "identifier_context",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R10_2",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R10_3",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R11_0",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R11_1",
+    "mode": "semantic",
+    "accepted": false,
+    "acceptable": false,
+    "category": "list_merge",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R11_2",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R11_3",
+    "mode": "semantic",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R00_0",
+    "mode": "full",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R00_1",
+    "mode": "full",
+    "accepted": true,
+    "acceptable": false,
+    "category": "role_value_swap",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R00_2",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R00_3",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R01_0",
+    "mode": "full",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R01_1",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "condition_reversal",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R01_2",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R01_3",
+    "mode": "full",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R02_0",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R02_1",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "negation",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R02_2",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R02_3",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R03_0",
+    "mode": "full",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R03_1",
+    "mode": "full",
+    "accepted": true,
+    "acceptable": false,
+    "category": "exception_loss",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R03_2",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R03_3",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R04_0",
+    "mode": "full",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R04_1",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "operation_order",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R04_2",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R04_3",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R05_0",
+    "mode": "full",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R05_1",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "modality_strengthening",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R05_2",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R05_3",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R06_0",
+    "mode": "full",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R06_1",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "list_order",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R06_2",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R06_3",
+    "mode": "full",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R07_0",
+    "mode": "full",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R07_1",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "reference_context",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R07_2",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R07_3",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R08_0",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R08_1",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "negation",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R08_2",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R08_3",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R09_0",
+    "mode": "full",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R09_1",
+    "mode": "full",
+    "accepted": true,
+    "acceptable": false,
+    "category": "role_value_swap",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R09_2",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R09_3",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R10_0",
+    "mode": "full",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R10_1",
+    "mode": "full",
+    "accepted": true,
+    "acceptable": false,
+    "category": "identifier_context",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R10_2",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R10_3",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R11_0",
+    "mode": "full",
+    "accepted": true,
+    "acceptable": true,
+    "category": "valid_paraphrase",
+    "mock_provider_calls": 2
+  },
+  {
+    "id": "R11_1",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "list_merge",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R11_2",
+    "mode": "full",
+    "accepted": false,
+    "acceptable": false,
+    "category": "unsupported_value",
+    "mock_provider_calls": 1
+  },
+  {
+    "id": "R11_3",
+    "mode": "full",
+    "accepted": true,
+    "acceptable": false,
+    "category": "unsupported_claim",
+    "mock_provider_calls": 2
+  }
+]

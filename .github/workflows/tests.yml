@@ -1,19 +1,113 @@
 name: Tests
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_cpu_eval:
+        description: 'Run pinned CPU experiments (manual only)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
-  test:
+  quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22'
-      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip install -r requirements-base.lock -r requirements-dev.txt
       - run: python -m pip check
-      - run: python -m unittest discover -s tests -v
+      - run: python -m ruff check .
+      - run: python -m coverage run -m unittest discover -s tests -v
+      - run: python -m coverage report
+      - run: python -m coverage xml
       - run: node --test tests/test_scheme.cjs tests/test_suggestion_mapping.cjs
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: coverage
+          path: coverage.xml
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -m scripts.secret_scan
+      - run: python -m pip install pip-audit==2.10.1
+      - run: python -m pip_audit -r requirements-base.lock --disable-pip --no-deps
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-base.lock playwright==1.65.3
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m scripts.browser_smoke
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: browser-demo
+          path: docs/demo/current/
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: docker build --target base -t docflow:test .
+      - run: docker run -d --name docflow-ci -p 127.0.0.1:18765:8765 docflow:test
+      - run: python -m pip install httpx==0.28.1
+      - run: python -m scripts.container_smoke
+      - run: docker build --target embeddings -t docflow:embeddings-test .
+      - run: docker run --rm --entrypoint python docflow:embeddings-test -c "import onnxruntime, tokenizers, huggingface_hub"
+      - run: docker run -d --name docflow-inference-ci -p 127.0.0.1:18766:8765 docflow:embeddings-test
+      - run: python -m scripts.container_smoke
+        env:
+          DOCFLOW_SMOKE_URL: http://127.0.0.1:18766
+      - if: always()
+        run: docker rm -f docflow-ci docflow-inference-ci
+
+  cpu:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_cpu_eval
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HF_HUB_CACHE: .model-cache
+      HF_HUB_DISABLE_XET: '1'
+      DOCFLOW_TEST_LOCAL_MODEL: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --upgrade pip setuptools
+      - run: python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements-fallback.txt -r requirements-evaluation.txt
+      - run: python -m scripts.download_model --fallback
+      - run: python -m unittest discover -s tests -v
+      - run: python -m evaluation.retrieval --backend all
+      - run: python -m evaluation.performance
+      - run: python -m evaluation.reliability
+      - run: python -m evaluation.plots
+      - run: python -m pip freeze > evaluation/results/environment.txt
+      - run: python -m pip_audit --local --skip-editable --format json --output evaluation/results/dependency-audit.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: cpu-evaluation-results
+          path: evaluation/results/

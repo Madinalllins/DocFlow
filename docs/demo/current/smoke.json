@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "scenario": "real browser, synthetic demo, rule selection, direct transfer, DOCX download, unavailable-provider UI error, invalid-DOCX API rejection",
+  "ai_generation": "not invoked",
+  "page_errors": []
+}
