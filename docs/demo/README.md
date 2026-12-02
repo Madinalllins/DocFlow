@@ -1,6 +1,6 @@
 # Interface walkthrough
 
-[Watch the recording](interface-demo.mp4) (approximately 62 seconds, 1920 × 1020, H.264, 7.6 MB). Open the video file on GitHub; use its download control if your browser does not offer playback. Access follows this private repository's permissions.
+[Watch the recording](interface-demo.mp4) (approximately 62 seconds, 1920 × 1020, H.264, 7.6 MB). Open the video file on GitHub; use its download control if your browser does not offer playback. The recording is available in this public portfolio repository.
 
 ## What the recording shows
 
