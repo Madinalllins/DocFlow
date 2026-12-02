@@ -1,0 +1,67 @@
+# Python environments and generated files
+.venv/
+venv/
+.audit-venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+*.egg-info/
+build/
+dist/
+# Frontend tooling (the application itself needs no Node packages)
+node_modules/
+.npm/
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.aws/
+.codex/
+.agents/
+# Runtime documents, databases, logs and model weights
+data/
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.tmp
+*.out
+*.onnx
+*.safetensors
+*.pt
+*.pth
+*.bin
+.cache/
+models/
+evaluation*.json
+# Unreviewed documents are private by default. Only reviewed demo inputs ship.
+*.docx
+!examples/Регламент.docx
+!examples/Параметры.docx
+!examples/Руководство.docx
+*.pdf
+*.zip
+*.7z
+*.rar
+# Local design notes and duplicate static assets
+docs/superpowers/
+docflow/static/ui-copy/
+embedding_test_pack/*
+!embedding_test_pack/generate.py
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.bak

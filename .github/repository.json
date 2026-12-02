@@ -1,0 +1,10 @@
+{
+  "name": "DocFlow",
+  "private": true,
+  "description": "AI-assisted DOCX assembly with visual section mapping, local multilingual embeddings, validated LLM rewriting, and provenance reports.",
+  "topics": [
+    "python", "fastapi", "artificial-intelligence", "document-processing",
+    "docx", "ooxml", "llm", "semantic-similarity", "embeddings",
+    "onnxruntime", "sqlite", "vanilla-javascript"
+  ]
+}
