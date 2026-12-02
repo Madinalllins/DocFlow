@@ -57,3 +57,13 @@ Use `HF_HUB_CACHE` for a shared local cache and `python -m scripts.download_mode
 - [Comparison figure](../evaluation/results/figures/retrieval.png).
 
 Inspect failures by family and language, not just the aggregate. Word-only lexical baselines miss Russian inflection and synonyms; bilingual candidate headings make English matches possible without translation. Ambiguous no-match labels reflect the dataset policy, not proof that a nearest heading is meaningless. Thresholds may reject valid paraphrases or accept plausible but wrong topics. Generalization requires independently labelled real-world documents with permission to use them.
+
+Observed MiniLM top-one errors in the held-out predictions include:
+
+| Query | Labelled target | Retrieved target |
+| --- | --- | --- |
+| «Вибрационный контроль опорного узла» | Bearing vibration diagnostics | Lubricating moving mechanisms |
+| «Нанесение смазочного материала на узлы» | Lubricating moving mechanisms | Electronic component disposal |
+| «Защита от пуска во время ремонта» | Energy isolation before maintenance | Operator personal protective equipment |
+
+Related maintenance/safety topics can compete, and some short phrases lose the specific operation being requested. These examples motivate body-aware context and an independent review of relevance granularity; the measured scores alone do not prove the model's internal reason for an error. Related but differently scoped topics are labelled nonrelevant under this dataset's policy.
