@@ -1,76 +1,58 @@
-# Technical and publication audit
+# Technical audit — engineering quality upgrade
 
-Audit date: 2 December 2026. Scope: source code, dependency manifests, available tests, publication candidates and local Git state.
+Date: 2 December 2026. Baseline: `2350d80`. Work is isolated in `feature/engineering-quality-upgrade`; public visibility is unchanged. No history rewrite or force push was performed. No open-source LICENSE was created or published; the owner's MIT selection was withdrawn before any license addition.
 
-## Confirmed implementation
+## Baseline and scope
 
-- Python FastAPI backend with Pydantic request validation, browser-session ownership checks and static asset serving.
-- Vanilla JavaScript/SVG mapping editor; no npm application dependencies or build system.
-- DOCX-only ingestion using zipfile and lxml. Heading-style inheritance, numbering, captions, tables, drawings and package relationships are handled explicitly.
-- Background assembly jobs and a separate serialized embedding queue; SQLite WAL stores job state, document metadata, model version and vectors.
-- Optional cached multilingual MiniLM inference through ONNX CPU or Sentence Transformers; headings only; normalized vector ranking in both mapping directions.
-- Direct transfer plus three LLM rewrite modes. Protected-token/list checks and a second request to the same model gate acceptance.
-- Atomic result replacement, SHA-256 provenance, retention cleanup and interrupted-job recovery.
+The initial code implemented FastAPI/Pydantic, a vanilla JavaScript/SVG mapping editor, direct OOXML assembly, SQLite WAL, background jobs, local heading embeddings and a two-call LLM rewrite/review gate. Baseline tests: 53 discovered, 52 passed, one optional real-model test skipped; 7 JavaScript tests passed. The original copied `.venv`, runtime data and source documents were preserved. All experiments used synthetic inputs and temporary runtime directories.
 
-## Changes made
+## Confirmed improvements
 
-1. Replaced a hardcoded provider credential in `check_ai.py` with `DOCFLOW_API_KEY`. No live request was made with that credential. The account owner must revoke/rotate it at the provider; removal from source does not revoke it.
-2. Added publication exclusions, environment documentation, line-ending rules, development dependencies and a CI workflow.
-3. Made the JavaScript mapping test independent of the current working directory.
-4. Updated the stale progress test to use 70 headings. The old test expected body chunking, contradicting the current heading-only implementation and its other tests. The replacement still verifies three batches and measured ETA.
-5. Enabled the existing 128-token bound in the ONNX tokenizer to bound long headings.
-6. Replaced the README with an implementation-based English guide and created portfolio notes.
-
-## Verification evidence
-
-A copied `.venv` referred to another computer and could not run. It was preserved. A separate ignored `.audit-venv` was created with the available Python 3.10.8 runtime. Runtime requirements plus NumPy were installed from PyPI. Original runtime `data/` was never opened by the application during this audit: tests used temporary directories.
-
-| Check | Result |
+| Area | Change and verification |
 | --- | --- |
-| Python unittest discovery | 53 discovered: 52 passed, 1 skipped |
-| Real local model integration | Skipped: weights and optional inference packages not installed |
-| JavaScript tests | 7 passed |
-| Dependency consistency (`pip check`) | Passed |
-| Live HTTP integration | Passed against test-controlled local server |
-| External LLM quality evaluation | Not run; no provider credentials used |
-| Real ONNX/Sentence Transformers inference | Not run |
-| Browser visual inspection | Not performed |
-| Remote CI | Prepared, not executed at audit time |
+| DOCX security | Reject unsafe ZIP names, package traversal, DTDs including UTF-16, external objects/templates and non-HTTP(S) external hyperlinks; regression tests |
+| OOXML integrity | Preserve existing importer/formatting semantics; guard a missing paragraph-properties node when handling numbering |
+| Provider safety | Token excluded from repr; configured-token redaction on job failures; semantic issue text no longer forwarded; blocked non-global destinations except explicit loopback |
+| Retry | Bounded exponential backoff/jitter and numeric/date Retry-After up to 30 seconds |
+| Resources | 64 assembly jobs globally, 8 per session, 256 documents/session, 2,048 globally, 128 index jobs; backpressure tests |
+| Operations | Liveness/readiness, random response request IDs, content-free structured job lifecycle events |
+| Embeddings | Separate loaders, explicit CPU threads and 128-token preprocessing version; model cache reuse/invalidation tests |
+| Evaluation | 220 retrieval queries, 100 headings, topic-separated dev/test, TF-IDF/BM25/real MiniLM, explicit metrics and abstention policies |
+| Reliability | 48 labelled fixed candidates, four validator conditions, confusion matrices and false accept/reject analysis; no live-LLM claims |
+| Reproducibility | Runtime lock, optional pinned CPU stack, environment snapshot, datasets/hashes, JSON/CSV predictions and figures |
+| Containers | Non-root base image, optional inference target, Compose volumes and readiness health check |
+| CI | Ruff, coverage, Python/JS tests, full-history/source Gitleaks, runtime pip-audit, browser and base Docker smoke checks, manual CPU workflow |
+| Demo | Fresh real-browser screenshots/video of direct assembly/download, rule changes and a real unavailable-provider error |
 
-The resolved environment emits a Starlette warning that its httpx-based TestClient is deprecated. Existing tests pass; the project retains its current httpx adapter. Dependency ranges are broad. `requirements-tested.txt` captures the installed base/test versions; future dependency upgrades should be validated in CI. Optional dependency resolution was not tested and package vulnerability/advisory databases were not checked.
+## Verified experiments
 
-## Confidentiality and Git
+Authoritative patched CPU/CI run: [46949671080](https://github.com/Madinalllins/DocFlow/actions/runs/46949671080), source `e20038c`. All five jobs passed: quality, security, browser, docker and cpu. The ordinary suite at that revision discovered 65 tests, passed 63 and skipped two model tests. The CPU suite passed all 65, including real ONNX, forced Sentence Transformers fallback and index integration. Seven JavaScript tests passed. Additional final backpressure regression coverage is recorded in the final report and latest PR checks.
 
-There was no `.git` directory in the project or its workspace parent at the start, so no existing local commit history was available to scan. A new history is prepared only after sanitization; this does not establish whether copies exist elsewhere.
+Final local core statement coverage is 89.56%; exact totals are in [verification.json](../evaluation/results/verification.json). No inference/model-quality guarantee is inferred from that coverage.
 
-Publication uses an explicit candidate list and default exclusion of DOCX/PDF/archives. `data/`, the copied environment, model files, caches, duplicate `static/ui-copy`, local planning notes and `Project_Report.pdf` are excluded. Exclusion leaves original files on disk. Unreviewed runtime/corporate materials are not certified safe and are not published.
+- [Retrieval](EVALUATION.md): test MiniLM Hit@1 0.670, Recall@3 0.670, MRR 0.7710; TF-IDF/BM25 Hit@1 0.370. Labels are synthetic and not independently reviewed. Threshold selection uses dev only and is not deployed.
+- [CPU performance](BENCHMARKS.md): ONNX/Sentence Transformers batch-32 528.1/466.3 headings/s on the measured four-logical-CPU runner. Minimum shared-heading cosine 0.9999998829; dimensionality 384 and unit norms checked. No universal speedup claim.
+- [Reliability](RELIABILITY.md): full fixture pipeline still falsely accepts 7/36 invalid candidates and falsely rejects 2/12 valid candidates. Scripted review results are not real LLM quality.
+- Local HTTP smoke: 16/16 synthetic direct-transfer jobs, four concurrent sessions, p95 1.004 seconds; ZIP integrity and cross-session denial verified. No maximum capacity claim.
+- Docker: base image built, ran non-root and assembled a valid DOCX on Linux CI. Docker was absent locally. Optional inference image target was not separately built/run.
 
-Three synthetic demo DOCX inputs and one expected-output fixture are allowlisted. Their body text and core metadata were inspected: they describe document assembly, contain no named people, and identify python-docx as creator. Their XML parts and relationships are scanned before commit. Example JSON schemes and synthetic evaluation data are included. Other generated DOCX files and ZIP packs remain local. Original README is preserved outside the publication repository as `README.original.ru.md`.
+## Security evidence and remaining action
 
-Heuristic credential and personal-data scans cannot establish absence of all confidential information. Tests include explicit fake tokens to validate redaction; these are not operational credentials. No claim is made about the safety of excluded private documents.
+Gitleaks 8.30.1, downloaded from the official release with SHA-256 verification, scanned all available Git history and current source with redacted output. No findings were reported. The earlier credential had been removed before the repository's first commit, so no public-history rewrite was needed. Binary media were also reviewed visually; text scanners do not establish their complete safety.
 
-Git is installed. The connected GitHub profile resolves to Madinalllins. The connector exposes no repository-creation tool; GitHub CLI was absent and Git Credential Manager returned no noninteractive GitHub credential. No repository is represented as uploaded until private visibility and push are actually verified.
+Runtime lock audit reported zero known advisories. An initial full research-environment scan found 92 advisory entries (including repeated IDs) in six packages, including old ML and packaging dependencies. The optional stack was upgraded rather than hiding findings. The subsequent Python 3.12 CPU environment scan reported **zero advisory entries in 93 installed packages**, preserved in [dependency-audit.json](../evaluation/results/dependency-audit.json). Advisory status changes over time. The old ignored local Python 3.10 research environment was not certified clean and is not the supported optional-AI environment; use the patched Python 3.11+ requirements. It is not published or included in images.
 
-## Remaining limitations
+Revocation of the pre-Git credential cannot be verified from this workspace. The diagnostic script used Google's compatible endpoint; the owner must revoke it where it was actually issued. See [SECURITY.md](../SECURITY.md). No old token was tested or printed, and no paid API calls were made.
 
-- Same-model semantic review can share generator errors. Regex anchor checks are incomplete and set-based, so they do not prove quantities occur in the correct context.
-- Heading matching ignores body meaning and uses exhaustive in-memory scoring rather than a vector index. No measured retrieval-quality result is available.
-- `no_think` is accepted and stored in configuration but is not applied to chat requests; the README documents this accurately.
-- Sessions are not user accounts; public/shared deployment needs authentication, transport security and resource controls.
-- Archive limits help bound DOCX ingestion, but do not provide full sandboxing or complete hostile-document defenses.
-- Output packages may retain metadata, template parts and external non-image relationships. Generated documents need review before distribution.
-- The architecture remains a single-process local application. No load or concurrency benchmark was performed.
+## Limitations
 
-## Author-provided interface recording
+- Same-model review can share generator errors; protected sets miss actor/value swaps and list reordering. Live generator/reviewer and independent-model quality remain unevaluated.
+- Heading-only matching ignores document bodies. The dataset is small, synthetic and bilingual; it is not independent real-world validation.
+- DNS screening is not connection-time pinning. Shared deployment still needs provider allowlists, egress controls, authentication and HTTPS.
+- Cookie ownership is not account authentication. Per-session limits do not prevent a determined client creating many sessions; a global disk quota and reverse-proxy chunked-body limits are deployment responsibilities.
+- Ordinary hyperlinks and template metadata remain; no antivirus or sandboxed office rendering is supplied.
+- Shutdown waits for accepted work and long provider timeouts; multi-process distributed workers are not implemented.
+- `no_think` is still accepted by the UI but does not alter provider payloads; this is documented rather than claimed functional.
+- Optional inference image verification, independent label review, provider credential revocation and approved real-LLM evaluation remain outstanding.
 
-A [62-second interface recording and two extracted screenshots](demo/README.md) were subsequently added as portfolio demonstration material. Sampled frames and metadata were reviewed; no readable token or personal document content was observed in the reviewed frames. The source file was preserved, and the published copy uses the original video stream with its silent audio track removed. This is an earlier UI revision: the recording's semantic-review warning alongside job completion differs from the current fail-closed implementation. The footage does not replace current-build browser testing or model-quality evaluation.
-
-## Publication verification
-
-On 2 December 2026, after browser authorization completed, `Madinalllins/DocFlow` was created and verified as PRIVATE before upload. Both audited commits were pushed to `main`; the remote source commit matched local `16d841b1c231e893df56d58e521a6bbb1fedc007`. The description and all 12 Topics were verified. The repository contains 43 reviewed files before this documentation update, totaling approximately 436 KB of content. No runtime data or model weights were uploaded.
-
-[GitHub Actions run 46934450965](https://github.com/Madinalllins/DocFlow/actions/runs/46934450965) passed on Ubuntu with Python 3.12 and Node.js 22, including dependency installation, `pip check`, Python unittest discovery and JavaScript tests. The optional real-model test remains skipped. The runner reported a non-failing deprecation notice for the internal Node runtime of the pinned Actions versions. This publication record supersedes the earlier authorization and remote-CI status recorded at initial audit time. The repository was private at this stage; public publication required separate user confirmation.
-
-## Public portfolio publication
-
-The owner subsequently explicitly requested public visibility for resume and portfolio use. Before changing visibility, the current 47-file publication set and all four existing commits were rescanned for credential patterns, email addresses, local user paths and forbidden runtime/document paths; no findings were reported. This heuristic scan supplements the earlier document and sampled-video review and does not constitute an absolute confidentiality guarantee. GitHub then confirmed `Madinalllins/DocFlow` as PUBLIC. Local runtime documents, the SQLite database, virtual environments and model weights remain excluded.
+[Artifact provenance and dependency ownership](THIRD_PARTY.md). Historical initial-audit text remains available in Git history; it is superseded by this report for current status.
