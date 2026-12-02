@@ -1,12 +1,13 @@
 """Validate a running container over HTTP without importing application modules."""
 from io import BytesIO
+import os
 import time
 from zipfile import ZipFile
 import httpx
 
 
 def main():
-    with httpx.Client(base_url='http://127.0.0.1:18765', trust_env=False) as c:
+    with httpx.Client(base_url=os.environ.get('DOCFLOW_SMOKE_URL', 'http://127.0.0.1:18765'), trust_env=False) as c:
         for _ in range(100):
             try:
                 if c.get('/readyz').status_code == 200:
