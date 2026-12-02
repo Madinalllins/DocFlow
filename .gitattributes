@@ -6,3 +6,5 @@
 *.cmd text eol=crlf
 *.md text eol=lf
 *.docx binary
+*.mp4 binary
+*.png binary

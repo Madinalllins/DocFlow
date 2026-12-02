@@ -4,6 +4,14 @@
 
 DocFlow is an independently developed Python application for turning sections from multiple source documents into a template-based deliverable. A Russian-language browser interface lets an editor map sections, retain tables and figures, choose editing rules, and download a DOCX together with a JSON audit report.
 
+## Interface demo
+
+[![DocFlow visual section mapping](docs/demo/section-mapping.png)](docs/demo/interface-demo.mp4)
+
+**[Watch the 62-second interface walkthrough](docs/demo/interface-demo.mp4)** · [Screenshots and walkthrough notes](docs/demo/README.md)
+
+The recording shows provider settings, visual section mapping, transfer rules, background-job progress and a DOCX download. It is in Russian and has no audio. It captures an earlier interface revision: in particular, the recorded semantic-review warning alongside a completed job differs from the current fail-closed pipeline. It illustrates the workflow, rather than validating the current build or measuring AI quality.
+
 ## Business problem
 
 Technical documentation often reuses information spread across several Word documents. Manual copying, restructuring and rewriting makes it difficult to preserve embedded objects and trace where each passage came from. DocFlow combines explicit editorial control with optional semantic matching and reviewed LLM transformations.

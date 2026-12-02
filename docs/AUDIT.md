@@ -61,6 +61,10 @@ Git is installed. The connected GitHub profile resolves to Madinalllins. The con
 - Output packages may retain metadata, template parts and external non-image relationships. Generated documents need review before distribution.
 - The architecture remains a single-process local application. No load or concurrency benchmark was performed.
 
+## Author-provided interface recording
+
+A [62-second interface recording and two extracted screenshots](demo/README.md) were subsequently added as portfolio demonstration material. Sampled frames and metadata were reviewed; no readable token or personal document content was observed in the reviewed frames. The source file was preserved, and the published copy uses the original video stream with its silent audio track removed. This is an earlier UI revision: the recording's semantic-review warning alongside job completion differs from the current fail-closed implementation. The footage does not replace current-build browser testing or model-quality evaluation.
+
 ## Publication verification
 
 On 2 December 2026, after browser authorization completed, `Madinalllins/DocFlow` was created and verified as PRIVATE before upload. Both audited commits were pushed to `main`; the remote source commit matched local `16d841b1c231e893df56d58e521a6bbb1fedc007`. The description and all 12 Topics were verified. The repository contains 43 reviewed files before this documentation update, totaling approximately 436 KB of content. No runtime data or model weights were uploaded.

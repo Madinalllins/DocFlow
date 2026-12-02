@@ -53,6 +53,12 @@ evaluation*.json
 *.zip
 *.7z
 *.rar
+# Recordings remain local unless explicitly reviewed for the demo.
+*.mp4
+*.mov
+*.mkv
+*.avi
+!docs/demo/interface-demo.mp4
 # Local design notes and duplicate static assets
 docs/superpowers/
 docflow/static/ui-copy/
