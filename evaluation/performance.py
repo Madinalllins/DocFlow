@@ -34,12 +34,14 @@ def child(backend):
         results = []
         for size in (1, 8, 32):
             timings = []
-            for _ in range(3):
-                start = time.perf_counter()
-                vectors = np.vstack([encode(texts[i:i + size]) for i in range(0, len(texts), size)])
-                timings.append(time.perf_counter() - start)
+            with PeakMemory() as batch_memory:
+                for _ in range(3):
+                    start = time.perf_counter()
+                    vectors = np.vstack([encode(texts[i:i + size]) for i in range(0, len(texts), size)])
+                    timings.append(time.perf_counter() - start)
             results.append({'batch_size': size, 'documents': len(texts),
                             'median_seconds': statistics.median(timings),
+                            'peak_process_rss_mb': batch_memory.peak / 1024 ** 2,
                             'documents_per_second': len(texts) / statistics.median(timings)})
         long = encode(['заголовок ' * 300])
         assert vectors.shape == (64, 384)

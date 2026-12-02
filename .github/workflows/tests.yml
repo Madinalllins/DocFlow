@@ -1,4 +1,4 @@
-name: Tests
+﻿name: Tests
 on:
   push:
   pull_request:
@@ -79,7 +79,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      HF_HUB_CACHE: ${{ runner.temp }}/docflow-model
+      HF_HUB_CACHE: .model-cache
       HF_HUB_DISABLE_XET: '1'
       DOCFLOW_TEST_LOCAL_MODEL: '1'
     steps:
