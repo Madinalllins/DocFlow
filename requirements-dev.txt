@@ -1,4 +1,4 @@
--r requirements.txt
+-r requirements-base.lock
 # Used by the mocked ONNX pooling test; inference dependencies stay optional.
 numpy>=1.26,<3
 # Only needed to regenerate synthetic document test packs.

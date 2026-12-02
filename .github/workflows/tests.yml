@@ -1,4 +1,4 @@
-﻿name: Tests
+name: Tests
 on:
   push:
   pull_request:
@@ -31,6 +31,7 @@ jobs:
       - run: python -m coverage xml
       - run: node --test tests/test_scheme.cjs tests/test_suggestion_mapping.cjs
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
         with:
           name: coverage
           path: coverage.xml
@@ -57,6 +58,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python -m scripts.browser_smoke
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
         with:
           name: browser-demo
           path: docs/demo/current/
@@ -99,6 +101,7 @@ jobs:
       - run: python -m pip freeze > evaluation/results/environment.txt
       - run: python -m pip_audit --local --skip-editable --format json --output evaluation/results/dependency-audit.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
         with:
           name: cpu-evaluation-results
           path: evaluation/results/

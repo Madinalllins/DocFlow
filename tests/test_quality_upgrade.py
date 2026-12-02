@@ -1,5 +1,6 @@
 import json
 import math
+import sqlite3
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -99,6 +100,8 @@ class SecurityTests(unittest.TestCase):
     def test_xml_entities_and_relationship_traversal(self):
         with self.assertRaises(ValueError):
             xml(b'<!DOCTYPE x [<!ENTITY e SYSTEM "file:///secret">]><x>&e;</x>')
+        with self.assertRaises(ValueError):
+            xml('<?xml version="1.0" encoding="UTF-16"?><!DOCTYPE x><x/>'.encode('utf-16'))
         for target in ('../../escape', 'file:///x', '\\server\\file'):
             with self.assertRaises(ValueError):
                 resolve('word/document.xml', target)
@@ -131,6 +134,21 @@ class SecurityTests(unittest.TestCase):
         # The current anchor set cannot detect value/actor swaps; review is necessary.
         validate_candidate('A1: 10 мс. B2: 20 мс.', 'A1: 20 мс. B2: 10 мс.')
 
+    def test_global_document_and_index_backpressure(self):
+        import time
+        fixture = next(Path('examples').glob('*.docx')).read_bytes()
+        with TemporaryDirectory() as tmp, TestClient(app_factory(tmp)) as client:
+            st = client.app.state.store
+            with st.db() as db:
+                db.executemany('INSERT INTO docs VALUES(?,?,?,?,?)',
+                    [(str(i), 'fixture-owner', 'synthetic.docx', time.time(), '[]') for i in range(2048)])
+            self.assertEqual(client.post('/api/docs', files={'file': ('synthetic.docx', fixture)}).status_code, 429)
+            with st.db() as db:
+                db.execute('DELETE FROM docs')
+                db.executemany("INSERT INTO document_index VALUES(?,?,'queued','')",
+                               [(str(i), 'fixture-model') for i in range(128)])
+            self.assertEqual(client.post('/api/docs', files={'file': ('synthetic.docx', fixture)}).status_code, 429)
+
     def test_health_origin_limits_and_private_results(self):
         with TemporaryDirectory() as tmp, TestClient(app_factory(tmp)) as client:
             self.assertEqual(client.get('/healthz').json()['status'], 'ok')
@@ -158,3 +176,8 @@ class SecurityTests(unittest.TestCase):
                     release.set()
             client.cookies.clear()
             self.assertEqual(client.get('/api/jobs').json(), [])
+            with patch.object(client.app.state.store, 'db', side_effect=sqlite3.OperationalError):
+                self.assertEqual(client.get('/readyz').status_code, 503)
+            with self.assertLogs('docflow', level='INFO') as logs:
+                client.post('/api/check', json={'base': '', 'token': 'nonproduction-sensitive-fixture'})
+            self.assertNotIn('nonproduction-sensitive-fixture', '\n'.join(logs.output))

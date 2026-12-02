@@ -68,6 +68,8 @@ def main():
             raise RuntimeError(f'{backend} benchmark failed; inspect local stderr: {p.stderr[-1500:]}')
         result.append(json.loads(p.stdout.strip().splitlines()[-1]))
     left, right = [np.asarray(row.pop('vectors')) for row in result]
+    for row in result:
+        row.pop('probe')
     comparison = {'max_absolute_difference': float(np.abs(left - right).max()),
                   'min_pairwise_cosine': float((left * right).sum(axis=1).min()),
                   'tolerance': 'cosine >= 0.999 and max_abs <= 0.001',

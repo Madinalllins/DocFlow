@@ -278,6 +278,7 @@ def app_factory(folder,workers=2,days=30,base='',model='',allowed=()):
     @app.middleware('http')
     async def browser_session(req,call):
         request_id = uuid4().hex
+        req.state.request_id = request_id
         length = req.headers.get('content-length', '')
         if length.isdigit() and int(length) > 51 * 1024 ** 2:
             return JSONResponse({'detail': 'Запрос превышает допустимый размер.'}, status_code=413)
@@ -289,6 +290,7 @@ def app_factory(folder,workers=2,days=30,base='',model='',allowed=()):
         req.state.owner = uuid4().hex if fresh else sid
         response = await call(req)
         response.headers['X-Request-ID'] = request_id
+        event('request_complete', request_id=request_id, method=req.method, status=response.status_code)
         if fresh:
             response.set_cookie('docflow_session', req.state.owner, httponly=True, samesite='strict', secure=req.url.scheme == 'https', max_age=86400 * max(30, days))
         response.headers['X-Content-Type-Options'] = 'nosniff'
@@ -303,8 +305,11 @@ def app_factory(folder,workers=2,days=30,base='',model='',allowed=()):
         store = app.state.store
         if store.stop.is_set():
             raise HTTPException(503, 'Server is stopping')
-        with store.db() as db:
-            db.execute('SELECT 1').fetchone()
+        try:
+            with store.db() as db:
+                db.execute('SELECT 1').fetchone()
+        except sqlite3.Error:
+            raise HTTPException(503, 'Database unavailable') from None
         return {'status': 'ready'}
     @app.exception_handler(ValueError)
     async def invalid(req, exc):
@@ -351,7 +356,9 @@ def app_factory(folder,workers=2,days=30,base='',model='',allowed=()):
         return {'message': service(cfg).chat('Ответь одним словом: Готов.', 'Проверка подключения.')[:450]}
     @app.post('/api/jobs',status_code=202)
     def submit(req:Request,data:Job):
-        return {'id': app.state.store.submit(identity(req), data, service(data.service))}
+        ident = app.state.store.submit(identity(req), data, service(data.service))
+        event('job_submitted', request_id=req.state.request_id, job_id=ident)
+        return {'id': ident}
     @app.get('/api/jobs')
     def jobs(req:Request):
         st = app.state.store
