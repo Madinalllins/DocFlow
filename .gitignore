@@ -48,6 +48,7 @@ evaluation*.json
 !examples/Регламент.docx
 !examples/Параметры.docx
 !examples/Руководство.docx
+!examples/Руководство_итог.docx
 *.pdf
 *.zip
 *.7z

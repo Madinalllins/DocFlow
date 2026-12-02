@@ -112,7 +112,7 @@ DocFlow/
 └── requirements*.txt
 ```
 
-Runtime data, model weights, local environments, unreviewed documents and generated output are excluded from Git. Only three reviewed demonstration DOCX inputs are allowlisted.
+Runtime data, model weights, local environments, unreviewed documents and generated output are excluded from Git. Three reviewed demonstration DOCX inputs and their expected output fixture are allowlisted.
 
 ## Installation and launch
 

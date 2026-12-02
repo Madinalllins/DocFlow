@@ -45,7 +45,7 @@ There was no `.git` directory in the project or its workspace parent at the star
 
 Publication uses an explicit candidate list and default exclusion of DOCX/PDF/archives. `data/`, the copied environment, model files, caches, duplicate `static/ui-copy`, local planning notes and `Project_Report.pdf` are excluded. Exclusion leaves original files on disk. Unreviewed runtime/corporate materials are not certified safe and are not published.
 
-Only three synthetic demo DOCX inputs are allowlisted. Their body text and core metadata were inspected: they describe document assembly, contain no named people, and identify python-docx as creator. Their XML parts and relationships are scanned before commit. Example JSON schemes and synthetic evaluation data are included. Other generated DOCX files, the finished demo output and ZIP packs remain local. Original README is preserved outside the publication repository as `README.original.ru.md`.
+Three synthetic demo DOCX inputs and one expected-output fixture are allowlisted. Their body text and core metadata were inspected: they describe document assembly, contain no named people, and identify python-docx as creator. Their XML parts and relationships are scanned before commit. Example JSON schemes and synthetic evaluation data are included. Other generated DOCX files and ZIP packs remain local. Original README is preserved outside the publication repository as `README.original.ru.md`.
 
 Heuristic credential and personal-data scans cannot establish absence of all confidential information. Tests include explicit fake tokens to validate redaction; these are not operational credentials. No claim is made about the safety of excluded private documents.
 
