@@ -1,0 +1,10 @@
+{
+  "jobs": 16,
+  "concurrent_clients": 4,
+  "assembly_workers": 2,
+  "seconds": 2.818840200001432,
+  "throughput_jobs_per_second": 5.676093309578837,
+  "end_to_end_p50_seconds": 0.616905749999205,
+  "end_to_end_p95_seconds": 1.004270400000678,
+  "scope": "HTTP demo ingestion, direct assembly, polling, ZIP integrity and session isolation; no LLM"
+}
