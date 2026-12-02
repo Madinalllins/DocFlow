@@ -28,7 +28,7 @@ node_modules/
 .codex/
 .agents/
 # Runtime documents, databases, logs and model weights
-data/
+/data/
 *.sqlite*
 *.db
 *.db-*
