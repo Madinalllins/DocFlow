@@ -1,6 +1,6 @@
 # Technical audit — engineering quality upgrade
 
-Date: 2 December 2026. Baseline: `2350d80`. Work is isolated in `feature/engineering-quality-upgrade`; public visibility is unchanged. No history rewrite or force push was performed. No open-source LICENSE was created or published; the owner's MIT selection was withdrawn before any license addition.
+Audit date: 2 December 2026; publication update: 3 December 2026. Baseline: `2350d80`, preserved as `v1.0.0`. The upgrade was developed in `feature/engineering-quality-upgrade` and merged through PR #1 with owner authorization; public visibility is unchanged. No history rewrite or force push was performed. No open-source LICENSE was created or published; the owner's MIT selection was withdrawn before any license addition.
 
 ## Baseline and scope
 
@@ -42,7 +42,7 @@ Gitleaks 8.30.1, downloaded from the official release with SHA-256 verification,
 
 Runtime lock audit reported zero known advisories. An initial full research-environment scan found 92 advisory entries (including repeated IDs) in six packages, including old ML and packaging dependencies. The optional stack was upgraded rather than hiding findings. The subsequent Python 3.12 CPU environment scan reported **zero advisory entries in 93 installed packages**, preserved in [dependency-audit.json](../evaluation/results/dependency-audit.json). Advisory status changes over time. The old ignored local Python 3.10 research environment was not certified clean and is not the supported optional-AI environment; use the patched Python 3.11+ requirements. It is not published or included in images.
 
-Revocation of the pre-Git credential cannot be verified from this workspace. The diagnostic script used Google's compatible endpoint; the owner must revoke it where it was actually issued. See [SECURITY.md](../SECURITY.md). No old token was tested or printed, and no paid API calls were made.
+Revocation of the pre-Git credential cannot be verified from this workspace. The diagnostic script used Google's compatible endpoint; revocation where it was actually issued remains a security recommendation. On 3 December 2026 the owner explicitly removed revocation as a prerequisite for merging. See [SECURITY.md](../SECURITY.md). The old credential was not tested with real API requests, and no paid API calls were made.
 
 ## Limitations
 

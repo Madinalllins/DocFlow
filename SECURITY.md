@@ -34,7 +34,7 @@ entered separately in browser settings; localStorage persistence is opt-in.
 An API credential was found in the pre-Git source during the initial audit and
 removed before the first commit. Its provider/revocation state has not been
 verified. The diagnostic script used Google's compatible API endpoint. The owner
-should locate that credential in [Google AI Studio](https://aistudio.google.com/apikey)
+is advised to locate that credential in [Google AI Studio](https://aistudio.google.com/apikey)
 or the associated [Google Cloud credentials console](https://console.cloud.google.com/apis/credentials),
 revoke/delete it, create a replacement if needed and review quota/usage. Do not
 paste the old or replacement key into this repository. No claim of revocation is made.
