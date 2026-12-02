@@ -1,4 +1,4 @@
-﻿# DocFlow
+# DocFlow
 
 **AI-assisted assembly of technical DOCX documents with explicit section mapping and traceable text transformations.**
 
@@ -208,7 +208,7 @@ node --test tests/test_scheme.cjs tests/test_suggestion_mapping.cjs
 
 Node.js 18+ is needed only for JavaScript tests. `requirements-tested.txt` records the exact base/test packages resolved during the local Windows Python 3.10.8 audit; it is an environment snapshot, not a cross-platform lockfile. Optional inference and fixture-generation packages were not installed in that audit.
 
-On 2 December 2026: **52 Python tests passed, one real-model test skipped; all 7 JavaScript tests passed; `pip check` passed.** Tests cover OOXML handling, local HTTP integration, job lifecycle, session isolation, rewrite rejection and mocked embedding behavior. Real local-model inference, external-provider quality and visual browser review were not verified. GitHub Actions is configured but has not yet run remotely. See [audit details](docs/AUDIT.md).
+On 2 December 2026: **52 Python tests passed, one real-model test skipped; all 7 JavaScript tests passed; `pip check` passed.** Tests cover OOXML handling, local HTTP integration, job lifecycle, session isolation, rewrite rejection and mocked embedding behavior. Real local-model inference, external-provider quality and visual browser review were not verified. GitHub Actions also passed on Ubuntu with Python 3.12 and Node.js 22: [verified run](https://github.com/Madinalllins/DocFlow/actions/runs/46934450965). See [audit details](docs/AUDIT.md).
 
 ## Data handling and limitations
 

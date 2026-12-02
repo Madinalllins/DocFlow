@@ -1,4 +1,4 @@
-﻿# Technical and publication audit
+# Technical and publication audit
 
 Audit date: 2 December 2026. Scope: source code, dependency manifests, available tests, publication candidates and local Git state.
 
@@ -60,3 +60,9 @@ Git is installed. The connected GitHub profile resolves to Madinalllins. The con
 - Archive limits help bound DOCX ingestion, but do not provide full sandboxing or complete hostile-document defenses.
 - Output packages may retain metadata, template parts and external non-image relationships. Generated documents need review before distribution.
 - The architecture remains a single-process local application. No load or concurrency benchmark was performed.
+
+## Publication verification
+
+On 2 December 2026, after browser authorization completed, `Madinalllins/DocFlow` was created and verified as PRIVATE before upload. Both audited commits were pushed to `main`; the remote source commit matched local `16d841b1c231e893df56d58e521a6bbb1fedc007`. The description and all 12 Topics were verified. The repository contains 43 reviewed files before this documentation update, totaling approximately 436 KB of content. No runtime data or model weights were uploaded.
+
+[GitHub Actions run 46934450965](https://github.com/Madinalllins/DocFlow/actions/runs/46934450965) passed on Ubuntu with Python 3.12 and Node.js 22, including dependency installation, `pip check`, Python unittest discovery and JavaScript tests. The optional real-model test remains skipped. The runner reported a non-failing deprecation notice for the internal Node runtime of the pinned Actions versions. This publication record supersedes the earlier authorization and remote-CI status recorded at initial audit time. Repository visibility remains private; public publication requires separate user confirmation.
