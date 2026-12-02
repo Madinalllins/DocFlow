@@ -28,13 +28,13 @@ The initial code implemented FastAPI/Pydantic, a vanilla JavaScript/SVG mapping 
 
 Authoritative patched CPU/CI run: [46949671080](https://github.com/Madinalllins/DocFlow/actions/runs/46949671080), source `e20038c`. All five jobs passed: quality, security, browser, docker and cpu. The ordinary suite at that revision discovered 65 tests, passed 63 and skipped two model tests. The CPU suite passed all 65, including real ONNX, forced Sentence Transformers fallback and index integration. Seven JavaScript tests passed. Additional final backpressure regression coverage is recorded in the final report and latest PR checks.
 
-Final local core statement coverage is 89.56%; exact totals are in [verification.json](../evaluation/results/verification.json). No inference/model-quality guarantee is inferred from that coverage.
+Final local core statement coverage is 89.48%; exact totals are in [verification.json](../evaluation/results/verification.json). No inference/model-quality guarantee is inferred from that coverage.
 
 - [Retrieval](EVALUATION.md): test MiniLM Hit@1 0.670, Recall@3 0.670, MRR 0.7710; TF-IDF/BM25 Hit@1 0.370. Labels are synthetic and not independently reviewed. Threshold selection uses dev only and is not deployed.
 - [CPU performance](BENCHMARKS.md): ONNX/Sentence Transformers batch-32 528.1/466.3 headings/s on the measured four-logical-CPU runner. Minimum shared-heading cosine 0.9999998829; dimensionality 384 and unit norms checked. No universal speedup claim.
 - [Reliability](RELIABILITY.md): full fixture pipeline still falsely accepts 7/36 invalid candidates and falsely rejects 2/12 valid candidates. Scripted review results are not real LLM quality.
 - Local HTTP smoke: 16/16 synthetic direct-transfer jobs, four concurrent sessions, p95 1.004 seconds; ZIP integrity and cross-session denial verified. No maximum capacity claim.
-- Docker: base image built, ran non-root and assembled a valid DOCX on Linux CI. Docker was absent locally. Optional inference image target was not separately built/run.
+- Docker: both base and optional ONNX images built, ran non-root and assembled valid DOCX through HTTP in [run 46952667960](https://github.com/Madinalllins/DocFlow/actions/runs/46952667960). Optional libraries imported successfully. Docker was absent locally; real model-weight inference inside a container was not separately measured.
 
 ## Security evidence and remaining action
 
@@ -53,6 +53,6 @@ Revocation of the pre-Git credential cannot be verified from this workspace. The
 - Ordinary hyperlinks and template metadata remain; no antivirus or sandboxed office rendering is supplied.
 - Shutdown waits for accepted work and long provider timeouts; multi-process distributed workers are not implemented.
 - `no_think` is still accepted by the UI but does not alter provider payloads; this is documented rather than claimed functional.
-- Optional inference image verification, independent label review, provider credential revocation and approved real-LLM evaluation remain outstanding.
+- Model-weight inference inside the optional container, independent label review, provider credential revocation and approved real-LLM evaluation remain outstanding.
 
 [Artifact provenance and dependency ownership](THIRD_PARTY.md). Historical initial-audit text remains available in Git history; it is superseded by this report for current status.

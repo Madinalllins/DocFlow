@@ -46,4 +46,4 @@ python -m evaluation.retrieval --backend all
 python -m evaluation.plots
 ```
 
-Use a fresh runtime directory. The manual CPU workflows download roughly 950 MB of one model in two formats; they never call a paid LLM. Local Docker was unavailable; base Docker build, non-root container startup, readiness, HTTP assembly and ZIP integrity passed on the Linux CI runner. The optional inference image target is configured but was not separately built or run in that check.
+Use a fresh runtime directory. The manual CPU workflows download roughly 950 MB of one model in two formats; they never call a paid LLM. Local Docker was unavailable. Both base and optional ONNX image builds, library imports, non-root startup, readiness, HTTP assembly and ZIP integrity passed in [Docker verification run 46952667960](https://github.com/Madinalllins/DocFlow/actions/runs/46952667960). Model-weight inference was verified in the CPU job outside containers; cached-model inference inside the optional container is not separately measured.

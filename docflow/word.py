@@ -460,7 +460,8 @@ class Importer:
             if any(s.find('w:pPr/w:numPr',NS) is not None for s in self.dest.lineage(style_id(p))):
                 pr = p.find(w('pPr'))
                 if pr is None:
-                    pr = E.SubElement(p, w('pPr'))
+                    pr = E.Element(w('pPr'))
+                    p.insert(0, pr)
                 num = E.SubElement(pr, w('numPr'))
                 E.SubElement(num, w('numId'), {w('val'): '0'})
         return e

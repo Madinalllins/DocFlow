@@ -37,7 +37,7 @@ On the measured four-logical-CPU runner, batch-32 throughput was 528.1 headings/
 
 - Final ordinary local suite: 66 discovered, 64 passed, 2 optional model tests skipped; 7 JavaScript tests passed.
 - Real-model CI: 65 Python tests passed, none skipped/failed, including forced fallback.
-- Final local core statement coverage: 89.56% (local exact value in [verification.json](verification.json)); this is not proof of model quality.
+- Final local core statement coverage: 89.48% (local exact value in [verification.json](verification.json)); this is not proof of model quality.
 - Full-history/source Gitleaks and runtime pip-audit passed. The patched CPU environment audit reported zero advisory entries across 93 installed packages; advisory status is time-dependent.
 - Base Docker build/startup/DOCX smoke and current browser smoke passed in CI.
 - Local HTTP smoke: 16/16 synthetic jobs; 4 clients; p95 1.004 s, no AI calls.
