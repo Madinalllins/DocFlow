@@ -11,6 +11,7 @@ import math
 import platform
 import re
 import statistics
+from importlib import metadata as package_metadata
 import threading
 import time
 from pathlib import Path
@@ -149,10 +150,21 @@ def main():
         results.extend(summary)
         predictions.extend(rows)
     from docflow.embeddings import MODEL_VERSION
-    metadata = {'seed': 17, 'dataset_sha256': hashlib.sha256(DATA.read_bytes()).hexdigest(),
+    canonical = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')
+    metadata = {'seed': 17, 'dataset_sha256': hashlib.sha256(canonical).hexdigest(),
                 'model': MODEL_VERSION, 'platform': platform.system(), 'python': platform.python_version(),
                 'cpu': platform.processor(), 'logical_cpus': psutil.cpu_count(), 'ram_gb': psutil.virtual_memory().total / 1024 ** 3,
-                'timing': 'Sequential warm score+sort queries; full-process sampled RSS, not incremental RAM; no network in timed region'}
+                'timing': 'Sequential warm score+sort queries; full-process sampled RSS, not incremental RAM; no network in timed region',
+                'versions': {name: package_metadata.version(name) for name in ('numpy', 'psutil')},
+                'sample_protocol': '220 fixed queries, one warmup, one sequential timed pass; inference is deterministic; no test-set tuning'}
+    for name in ('onnxruntime', 'tokenizers', 'huggingface-hub', 'sentence-transformers', 'transformers', 'torch'):
+        try:
+            metadata['versions'][name] = package_metadata.version(name)
+        except package_metadata.PackageNotFoundError:
+            pass
+    if not metadata['cpu'] and Path('/proc/cpuinfo').exists():
+        metadata['cpu'] = next((line.split(':', 1)[1].strip() for line in Path('/proc/cpuinfo').read_text().splitlines()
+                                if line.startswith('model name')), 'unreported')
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / 'results.json').write_text(json.dumps({'metadata': metadata, 'results': results}, indent=2), encoding='utf-8')
     (args.out / 'predictions.json').write_text(json.dumps(predictions, ensure_ascii=False, indent=2), encoding='utf-8')

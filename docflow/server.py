@@ -129,6 +129,10 @@ class Storage:
                 raise HTTPException(503, 'Сервер завершает работу.')
             if db.execute('SELECT COUNT(*) FROM docs WHERE owner=?', (user,)).fetchone()[0] >= 256:
                 raise HTTPException(429, 'Достигнут лимит документов сеанса.')
+            if db.execute('SELECT COUNT(*) FROM docs').fetchone()[0] >= 2048:
+                raise HTTPException(429, 'Достигнут лимит документов сервера.')
+            if db.execute("SELECT COUNT(*) FROM document_index WHERE status IN ('queued','running')").fetchone()[0] >= 128:
+                raise HTTPException(429, 'Очередь индексации заполнена.')
             dest.write_bytes(data)
             try: db.execute('INSERT INTO docs VALUES(?,?,?,?,?)',(ident,user,name,time.time(),json.dumps(doc.headers,ensure_ascii=False)))
             except Exception: dest.unlink(missing_ok=True); raise
@@ -140,6 +144,10 @@ class Storage:
             state = db.execute('SELECT * FROM document_index WHERE doc_id=?', (ident,)).fetchone()
             if state and (state['status'] in ('queued', 'running') or (state['model'] == embeddings.MODEL_VERSION and (state['status'] == 'done' or not retry))):
                 return
+            if self.stop.is_set():
+                raise HTTPException(503, 'Сервер завершает работу.')
+            if db.execute("SELECT COUNT(*) FROM document_index WHERE status IN ('queued','running')").fetchone()[0] >= 128:
+                raise HTTPException(429, 'Очередь индексации заполнена.')
             db.execute('DELETE FROM vectors WHERE doc_id=?', (ident,))
             db.execute("INSERT OR REPLACE INTO document_index VALUES(?,?,'queued','')", (ident, embeddings.MODEL_VERSION))
             self.index_progress[ident] = dict(phase='queued', done=0, total=0, eta_seconds=None)

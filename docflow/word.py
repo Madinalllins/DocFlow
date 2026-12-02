@@ -27,7 +27,10 @@ def val(node, name='val'):
 def xml(data):
     if re.search(br'<!\s*(DOCTYPE|ENTITY)\b', data, re.I):
         raise ValueError('DTD и XML-сущности в DOCX запрещены.')
-    return E.fromstring(data, E.XMLParser(resolve_entities=False, no_network=True))
+    root = E.fromstring(data, E.XMLParser(resolve_entities=False, no_network=True))
+    if root.getroottree().docinfo.doctype:
+        raise ValueError('DTD в DOCX запрещены независимо от кодировки XML.')
+    return root
 def dump(node):
     return E.tostring(node, encoding='UTF-8', xml_declaration=True, standalone=True)
 def key(text):
