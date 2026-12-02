@@ -3,3 +3,7 @@
 numpy>=1.26,<3
 # Only needed to regenerate synthetic document test packs.
 python-docx>=1.1,<2
+coverage==7.16.2
+ruff==0.17.6
+pip-audit==2.10.1
+psutil==7.0.0

@@ -1,0 +1,4 @@
+-r requirements-embeddings.txt
+# Install torch==2.9.1 from https://download.pytorch.org/whl/cpu first on CPU-only hosts.
+sentence-transformers==5.1.2
+transformers==4.57.3

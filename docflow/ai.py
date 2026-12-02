@@ -1,4 +1,8 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from email.utils import parsedate_to_datetime
+import ipaddress
+import random
+import socket
 import json
 import re
 import time
@@ -49,9 +53,36 @@ class ServiceError(ValueError):
 class Service:
     base: str = ''
     model: str = ''
-    token: str = ''
+    token: str = field(default='', repr=False)
     no_think: bool = False
     allowed: tuple = ()
+    def redact(self, value):
+        return value.replace(self.token, '[скрыто]') if self.token else value
+    def check_destination(self):
+        """Block metadata/private destinations except explicit loopback services.
+
+        Shared deployments must additionally use the administrator URL allowlist.
+        This DNS check is defense in depth, not DNS pinning.
+        """
+        host = urlsplit(self.base).hostname
+        if host in ('localhost', '127.0.0.1', '::1'):
+            return
+        try:
+            addresses = {entry[4][0] for entry in socket.getaddrinfo(host, None)}
+        except OSError:
+            raise ServiceError('Не удалось определить адрес ИИ-сервиса.') from None
+        if not addresses or any(not ipaddress.ip_address(a).is_global for a in addresses):
+            raise ServiceError('Частные и служебные сетевые адреса ИИ-сервиса запрещены.')
+    def retry_delay(self, attempt, response=None):
+        value = response.headers.get('Retry-After', '') if response is not None else ''
+        try:
+            delay = float(value)
+        except ValueError:
+            try:
+                delay = parsedate_to_datetime(value).timestamp() - time.time()
+            except (ValueError, TypeError, OverflowError):
+                delay = 2 ** attempt + random.uniform(0, .25)
+        return max(0., min(30., delay))
     def url(self,path):
         base = self.base.rstrip('/')
         parsed = urlsplit(base)
@@ -59,6 +90,10 @@ class Service:
             raise ServiceError('Укажите HTTP(S)-адрес сервиса без ключа, параметров и фрагмента.')
         if self.allowed and base not in self.allowed:
             raise ServiceError('Адрес отсутствует в списке разрешённых ИИ-сервисов сервера.')
+        try:
+            parsed.port
+        except ValueError:
+            raise ServiceError('Некорректный порт ИИ-сервиса.') from None
         return base + '/' + path
     def _error_detail(self, response):
         """Return the provider's useful error text without leaking credentials."""
@@ -94,13 +129,14 @@ class Service:
         return hints.get(status, 'Проверьте настройки сервиса.')
     def request(self,method,path,payload=None):
         url = self.url(path)
+        self.check_destination()
         headers = {'Authorization': 'Bearer ' + self.token} if self.token else {}
         for attempt in range(3):
             try:
                 with httpx.Client(timeout=httpx.Timeout(660.,connect=15.),trust_env=False) as client:
                     r = client.request(method, url, headers=headers, json=payload)
                 if r.status_code in (408,429,500,502,503,504) and attempt<2:
-                    time.sleep(2 ** attempt)
+                    time.sleep(self.retry_delay(attempt, r))
                     continue
                 if not 200<=r.status_code<300:
                     detail = self._error_detail(r)
@@ -110,7 +146,7 @@ class Service:
             except (httpx.TimeoutException,httpx.NetworkError,httpx.RemoteProtocolError):
                 if attempt == 2:
                     raise ServiceError('ИИ-сервис недоступен после трёх попыток.') from None
-                time.sleep(2 ** attempt)
+                time.sleep(self.retry_delay(attempt))
             except (httpx.InvalidURL,httpx.UnsupportedProtocol): raise ServiceError('Некорректный адрес ИИ-сервиса.') from None
             except json.JSONDecodeError: raise ServiceError('ИИ-сервис вернул ответ, который не является JSON.') from None
     def chat(self,system,content):
@@ -131,9 +167,8 @@ class Service:
         data = self.request('GET', 'models')
         return [m['id'] for m in data.get('data', []) if isinstance(m, dict) and isinstance(m.get('id'), str)]
 
-def reviewed(source,rule,instruction,service):
-    payload = {'task': TASKS[rule], 'rule': instruction if rule == 'custom' else '', 'source': source}
-    candidate = plain(service.chat(SYSTEM, json.dumps(payload, ensure_ascii=False)))
+def validate_candidate(source: str, candidate: str) -> None:
+    """Run the exact deterministic gate used by assembly and evaluation."""
     if not candidate:
         raise ValueError('После очистки ответ модели пуст.')
     lost = protected(source) - protected(candidate)
@@ -148,11 +183,19 @@ def reviewed(source,rule,instruction,service):
     counts = lambda s: sum((line.startswith('– ') for line in s.splitlines()))
     if counts(source) != counts(candidate):
         raise ValueError('Изменилось число пунктов перечисления.')
-    check = plain(service.chat(REVIEW, json.dumps({'source': source, 'candidate': candidate}, ensure_ascii=False)))
-    try: verdict=json.loads(check)
+
+def semantic_verdict(check: str) -> dict:
+    """Parse a strict review verdict; malformed or negative output fails closed."""
+    try: verdict=json.loads(plain(check))
     except ValueError: raise ValueError('Контроль смысла вернул нечитаемый ответ. Сборка остановлена.') from None
     if not isinstance(verdict,dict) or verdict.get('ok') is not True or verdict.get('issues')!=[]:
-        issues = verdict.get('issues') if isinstance(verdict, dict) else None
-        detail = issues[0][:240] if isinstance(issues, list) and issues and isinstance(issues[0], str) else 'Проверьте исходный текст и правило.'
-        raise ValueError('Смысловая проверка отклонила фрагмент. ' + detail)
+        raise ValueError('Смысловая проверка отклонила фрагмент.')
+    return verdict
+
+def reviewed(source,rule,instruction,service):
+    payload = {'task': TASKS[rule], 'rule': instruction if rule == 'custom' else '', 'source': source}
+    candidate = plain(service.chat(SYSTEM, json.dumps(payload, ensure_ascii=False)))
+    validate_candidate(source, candidate)
+    check = plain(service.chat(REVIEW, json.dumps({'source': source, 'candidate': candidate}, ensure_ascii=False)))
+    semantic_verdict(check)
     return candidate

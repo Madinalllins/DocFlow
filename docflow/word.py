@@ -6,6 +6,7 @@ from io import BytesIO
 import posixpath as path
 import re
 from zipfile import ZipFile, ZIP_DEFLATED, BadZipFile
+from urllib.parse import urlsplit
 from lxml import etree as E
 
 W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
@@ -24,6 +25,8 @@ def q(ns, local):
 def val(node, name='val'):
     return node.get(w(name)) if node is not None else None
 def xml(data):
+    if re.search(br'<!\s*(DOCTYPE|ENTITY)\b', data, re.I):
+        raise ValueError('DTD и XML-сущности в DOCX запрещены.')
     return E.fromstring(data, E.XMLParser(resolve_entities=False, no_network=True))
 def dump(node):
     return E.tostring(node, encoding='UTF-8', xml_declaration=True, standalone=True)
@@ -42,7 +45,12 @@ def drawing(node):
 def relfile(part):
     return path.join(path.dirname(part), '_rels', path.basename(part) + '.rels')
 def resolve(part, target):
-    return path.normpath(path.join(path.dirname(part), target)).lstrip('/')
+    if not target or '\\' in target or urlsplit(target).scheme:
+        raise ValueError('Некорректная ссылка на часть DOCX.')
+    resolved = path.normpath(path.join(path.dirname(part), target)).lstrip('/')
+    if resolved == '..' or resolved.startswith('../'):
+        raise ValueError('Ссылка выходит за пределы пакета DOCX.')
+    return resolved
 def matchcap(value, prefix): return bool(re.match(prefix+r'\s+[№#]?\s*\d',value,re.I))
 def style_id(p):
     return val(p.find('w:pPr/w:pStyle', NS))
@@ -63,7 +71,21 @@ class Word:
                     raise ValueError('Распакованный DOCX превышает допустимый размер.')
                 if len({f.filename for f in infos})!=len(infos):
                     raise ValueError('В архиве DOCX повторяются имена частей.')
+                if any(f.filename.startswith('/') or '\\' in f.filename or '..' in f.filename.split('/') or ':' in f.filename for f in infos):
+                    raise ValueError('Недопустимое имя части DOCX.')
                 self.parts = {f.filename: z.read(f) for f in infos if not f.is_dir()}
+            for name, content in self.parts.items():
+                if name.endswith('.rels'):
+                    for rel in xml(content):
+                        target = rel.get('Target', '')
+                        if rel.get('TargetMode') == 'External':
+                            # Retain ordinary web hyperlinks, never external objects,
+                            # attached templates, file/UNC or script links.
+                            if not rel.get('Type', '').endswith('/hyperlink') or urlsplit(target).scheme not in ('http', 'https'):
+                                raise ValueError('Небезопасная внешняя связь в DOCX.')
+                        else:
+                            part = '' if name == '_rels/.rels' else path.join(path.dirname(path.dirname(name)), path.basename(name)[:-5])
+                            resolve(part, target)
             self.root = xml(self.parts[MAIN])
             self.body = self.root.find('w:body', NS)
             self.ct = xml(self.parts['[Content_Types].xml'])
@@ -434,6 +456,8 @@ class Importer:
         for p in e.iter(w('p')):
             if any(s.find('w:pPr/w:numPr',NS) is not None for s in self.dest.lineage(style_id(p))):
                 pr = p.find(w('pPr'))
+                if pr is None:
+                    pr = E.SubElement(p, w('pPr'))
                 num = E.SubElement(pr, w('numPr'))
                 E.SubElement(num, w('numId'), {w('val'): '0'})
         return e

@@ -1,36 +1,48 @@
 """Local, optional section embeddings and similarity ranking."""
 import math
+import os
 import threading
 import time
 from pathlib import Path
 
 MODEL = 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2'
 REVISION = 'e8f8c211226b894fcb81acc59f3b34ba3efd5f42'
-MODEL_VERSION = MODEL + '@' + REVISION + ':onnx'
+MODEL_VERSION = MODEL + '@' + REVISION + ':heading-mean-l2-128:v2'
 MAX_LENGTH = 128
 _model = None
 _lock = threading.Lock()
+
+def load_onnx():
+    from huggingface_hub import hf_hub_download
+    from tokenizers import Tokenizer
+    import onnxruntime as ort
+    files = {name: hf_hub_download(MODEL, name, revision=REVISION, local_files_only=True)
+             for name in ('tokenizer.json', 'onnx/model.onnx')}
+    tokenizer = Tokenizer.from_file(files['tokenizer.json'])
+    tokenizer.enable_truncation(max_length=MAX_LENGTH)
+    tokenizer.enable_padding(pad_id=tokenizer.token_to_id('<pad>'), pad_token='<pad>')
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = max(1, min(8, int(os.environ.get('DOCFLOW_INFERENCE_THREADS', '2'))))
+    options.inter_op_num_threads = 1
+    return tokenizer, ort.InferenceSession(files['onnx/model.onnx'], sess_options=options, providers=['CPUExecutionProvider'])
+
+def load_sentence_transformer():
+    from huggingface_hub import hf_hub_download
+    from sentence_transformers import SentenceTransformer
+    weights = hf_hub_download(MODEL, 'model.safetensors', revision=REVISION, local_files_only=True)
+    encoder = SentenceTransformer(str(Path(weights).parent), local_files_only=True, device='cpu')
+    encoder.max_seq_length = MAX_LENGTH
+    return 'sentence-transformers', encoder
 
 def model():
     global _model
     with _lock:
         if _model is None:
             try:
-                from huggingface_hub import hf_hub_download
-                from tokenizers import Tokenizer
-                import onnxruntime as ort
-                files = {name: hf_hub_download(MODEL, name, revision=REVISION, local_files_only=True)
-                         for name in ('tokenizer.json', 'onnx/model.onnx')}
-                tokenizer = Tokenizer.from_file(files['tokenizer.json'])
-                tokenizer.enable_truncation(max_length=MAX_LENGTH)
-                tokenizer.enable_padding(pad_id=tokenizer.token_to_id('<pad>'), pad_token='<pad>')
-                _model = (tokenizer, ort.InferenceSession(files['onnx/model.onnx'], providers=['CPUExecutionProvider']))
+                _model = load_onnx()
             except Exception:
                 try:
-                    from huggingface_hub import hf_hub_download
-                    from sentence_transformers import SentenceTransformer
-                    weights = hf_hub_download(MODEL, 'model.safetensors', revision=REVISION, local_files_only=True)
-                    _model = ('sentence-transformers', SentenceTransformer(str(Path(weights).parent), local_files_only=True, device='cpu'))
+                    _model = load_sentence_transformer()
                 except Exception as exc:
                     raise RuntimeError('Локальная модель не установлена. Следуйте инструкции в README.') from exc
         return _model
@@ -43,7 +55,7 @@ def encode_onnx(session, tokenizer, chunks):
              for entry in session.get_inputs()}
     tokens = session.run(None, feeds)[0]
     mask = np.asarray([row.attention_mask for row in encoded], dtype=np.float32)[..., None]
-    pooled = (tokens * mask).sum(axis=1) / mask.sum(axis=1)
+    pooled = (tokens * mask).sum(axis=1) / np.maximum(mask.sum(axis=1), 1e-12)
     return pooled / np.maximum(np.linalg.norm(pooled, axis=1, keepdims=True), 1e-12)
 
 def embed_document(doc, progress=None):
